@@ -80,4 +80,11 @@
     <priority>0.7</priority>
     <image:image><image:loc>https://quoc.rubiworkshop.com/images/ambassador/og.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://quoc.rubiworkshop.com/survey/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://quoc.rubiworkshop.com/images/survey/og.jpg</image:loc></image:image>
+  </url>
 </urlset>

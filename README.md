@@ -37,13 +37,17 @@ quoc.rubiworkshop.com 원페이지 정적 사이트 (GitHub Pages). parleecycles
 - 지원서는 `data-endpoint`가 비어 있으면 help@rubi.kr 메일로 열리고, `tools/ambassador-apply.gs`를 Apps Script 웹앱으로 배포해 주소를 넣으면 구글 시트에 쌓이고 알림 메일이 옵니다.
 - 사이트맵 항목은 `tools/build.py`가 함께 씁니다. /ambassadors, /influencer 같은 주소는 `404.html`이 이 페이지로 보냅니다.
 
-## 라이더 서베이 페이지 (My QUOC 2026)
-- `survey/index.html` 2026 QUOC 라이더 서베이 (quoc.rubiworkshop.com/survey/). 올해 QUOC를 신은 인플루언서에게 소감과 사진을 받아 @quoc_korea 피드 시리즈 My QUOC 2026으로 소개하기 위한 설문입니다. 한국어 단독 페이지라 빌드 대상이 아니며 직접 편집합니다.
-- 초대한 분들께 링크로 보내는 설문이라 `noindex`이고 사이트맵에 넣지 않았습니다. 공개하려면 robots 메타를 `index,follow`로 바꾸고 `tools/build.py`의 하위 페이지 목록에 `('survey/', '0.6', 'images/survey/og.jpg')`를 추가합니다.
-- 접수는 `tools/survey-submit.gs`를 Apps Script 웹앱으로 배포해 주소를 `<form id="surveyForm" data-endpoint="">`에 넣으면, 사진은 구글 드라이브 `My QUOC 2026 서베이` 폴더에 응답자별로, 답변은 시트 `2026 서베이`에 쌓이고 help@rubi.kr로 알림 메일이 옵니다. 주소가 비어 있으면 메일 앱이 열리고 사진은 직접 첨부하도록 안내합니다.
-- 사진은 8MB 이하 JPG · PNG · WebP는 원본 그대로, 그보다 크거나 HEIC면 브라우저에서 긴 변 3,000px JPG로 줄여 한 장씩 보냅니다 (최대 10장, 장당 30MB).
-- 마감일(2026. 12. 13)은 히어로, About, Guide, 설문 옆 안내, 메타 설명에 들어 있습니다. 바꿀 때는 `12. 13`, `12월 13일`을 함께 찾아 고칩니다.
-- /my-quoc, /review, /rider-survey 같은 주소는 `404.html`이 이 페이지로 보냅니다.
+## My QUOC 2026 (라이더 참여 이벤트)
+- 목적: 실제 QUOC 라이더의 사진과 그 순간의 기억을 소개해 다른 라이더의 공감과 참여를 이끄는 것. 제품 평가나 고객 조사가 아니므로 사이즈 · 주행거리 · 추천 점수 · 장단점 항목은 받지 않습니다.
+- `survey/index.html` 소개 페이지 (quoc.rubiworkshop.com/survey/): 취지 → 게시물 예시 → 참여 혜택 → 대상 · 마감 → 참여 버튼. 공개 이벤트라 `index,follow`이고 사이트맵에 들어 있습니다 (`tools/build.py` 하위 페이지 목록).
+- `survey/form/index.html` 제출 폼 (quoc.rubiworkshop.com/survey/form/, `noindex`): 사진 1~3장, 이야기 하나("사진 속 그 순간이 왜 기억에 남나요?"), 인스타그램 계정, 루비워크샵 회원 아이디, 받을 혜택(쿠폰 / 적립금), 게시 · 개인정보 동의. 사진 선별 · 자르기, 모델 확인, 문장 정리, 추가 자료 요청은 브랜드가 맡습니다.
+- 사진: `images/survey/` (`hero-01~04` 히어로 슬라이드, `about-01~02`, `example-01~02` 게시물 예시, `join-01`, `og.jpg`). 히어로는 5초마다 바뀌고, 자바스크립트가 없거나 움직임 줄이기 설정이면 첫 장만 보입니다.
+- 게시물 예시의 문장과 `@your_account`는 자리 표시용입니다. 사전 검증 참여자의 실제 사진과 이야기가 나오면 `example-01~02`와 예시 문장을 바꿉니다.
+- 혜택 조건(쿠폰 15% · 최소 구매금액 없음, 적립금 20,000원 · 5만 원 이상 구매 시, 2027. 6. 30까지, 접수 확인 후 7일 안에 지급, 인스타그램 계정당 1회)은 소개 페이지 히어로 · 03 Benefit · 04 Join, 폼 페이지 옆 안내와 혜택 선택지, 메타 설명에 들어 있습니다. 바꿀 때는 `15%`, `20,000`, `2만 원`, `2027. 6. 30`, `7일`을 함께 찾아 고칩니다. 마감(`12. 13`, `12월 13일`)도 같은 방식입니다.
+- 혜택은 게시 여부나 내용과 관계없이 참여 조건(QUOC 슈즈가 보이는 사진 1장 이상, 이야기, 동의)만 보고 지급합니다.
+- 접수: `tools/survey-submit.gs`를 Apps Script 웹앱으로 배포해 주소를 `survey/form/index.html`의 `<form id="surveyForm" data-endpoint="">`에 넣으면, 사진은 구글 드라이브 `My QUOC 2026 서베이` 폴더에 응답자별로, 답변은 시트 `2026 서베이`에 쌓이고 help@rubi.kr로 알림 메일이 옵니다. 시트에는 `중복`(같은 인스타그램 계정), `혜택 지급`, `게시 상태` 열이 함께 생깁니다. 주소가 비어 있으면 메일 앱이 열리고 사진은 직접 첨부하도록 안내합니다.
+- 사전 검증: 3~5명에게 `quoc.rubiworkshop.com/survey/?ref=pilot` 링크를 보내면 시트의 `참여 경로` 열에 `pilot`으로 남고, `작성 시간(초)` 열로 작성에 걸린 시간을 볼 수 있습니다. 공개 후에는 GA4 이벤트(`survey_join_click`, `survey_form_start`, `survey_error`(막힌 항목), `survey_submit`, `survey_complete`)와 시트로 제출률, 쓸 수 있는 이야기 수, 반응, 보상 사용률을 봅니다.
+- /my-quoc, /review, /rider-survey 같은 주소는 `404.html`이 소개 페이지로 보냅니다.
 
 ## 링크
 - 헤더 SHOP, 각 모델의 "루비워크샵에서 보기" 버튼: `https://rubiworkshop.com/quoc`
