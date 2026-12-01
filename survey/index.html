@@ -13,17 +13,17 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>My QUOC 2026, 올해 QUOC와 다녀온 한 장면 | QUOC 코리아</title>
-<meta name="description" content="올해 QUOC 슈즈를 신고 다녀온 곳의 사진과 그 순간의 이야기를 보내 주세요. QUOC Korea 인스타그램에 소개하고, 참여해 주신 모든 분께 QUOC 슈즈 15% 할인쿠폰 또는 루비워크샵 적립금 20,000원을 드립니다. 2026년 12월 13일 마감.">
+<meta name="description" content="올해 QUOC 슈즈를 신고 다녀온 곳의 사진과 그 순간의 이야기를 @quoc_korea 인스타그램 DM으로 보내 주세요. QUOC Korea 인스타그램에 소개하고, 참여해 주신 모든 분께 QUOC 슈즈 15% 할인쿠폰 또는 루비워크샵 적립금 20,000원을 드립니다. 2026년 12월 13일 마감.">
 <meta name="keywords" content="My QUOC 2026,QUOC 이벤트,QUOC 슈즈,QUOC 라이더,QUOC 코리아,쿽 슈즈,루비워크샵 적립금,QUOC 할인쿠폰">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://quoc.rubiworkshop.com/survey/">
-<!-- 누구나 참여하는 공개 이벤트라 검색에 노출합니다 (사이트맵: tools/build.py 하위 페이지 목록). 제출 폼(form/)은 noindex -->
+<!-- 누구나 참여하는 공개 이벤트라 검색에 노출합니다 (사이트맵: tools/build.py 하위 페이지 목록). 참여는 @quoc_korea 인스타그램 DM으로 받습니다 -->
 <meta name="robots" content="index,follow">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://quoc.rubiworkshop.com/survey/">
 <meta property="og:title" content="My QUOC 2026, 올해 QUOC와 다녀온 한 장면">
-<meta property="og:description" content="사진 1~3장과 그 순간의 이야기 하나면 됩니다. QUOC Korea 인스타그램에 소개하고, 참여해 주신 모든 분께 할인쿠폰 또는 적립금을 드립니다. 12월 13일 마감.">
+<meta property="og:description" content="@quoc_korea DM으로 사진 1~3장과 그 순간의 이야기 하나를 보내 주세요. QUOC Korea 인스타그램에 소개하고, 참여해 주신 모든 분께 할인쿠폰 또는 적립금을 드립니다. 12월 13일 마감.">
 <meta property="og:image" content="https://quoc.rubiworkshop.com/images/survey/og.jpg">
 <meta property="og:image:width" content="1300">
 <meta property="og:image:height" content="650">
@@ -32,7 +32,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="My QUOC 2026, 올해 QUOC와 다녀온 한 장면">
-<meta name="twitter:description" content="사진 1~3장과 그 순간의 이야기 하나면 됩니다. QUOC Korea 인스타그램에 소개하고, 참여해 주신 모든 분께 할인쿠폰 또는 적립금을 드립니다. 12월 13일 마감.">
+<meta name="twitter:description" content="@quoc_korea DM으로 사진 1~3장과 그 순간의 이야기 하나를 보내 주세요. QUOC Korea 인스타그램에 소개하고, 참여해 주신 모든 분께 할인쿠폰 또는 적립금을 드립니다. 12월 13일 마감.">
 <meta name="twitter:image" content="https://quoc.rubiworkshop.com/images/survey/og.jpg">
 
 <link rel="icon" type="image/png" sizes="48x48" href="../images/favicon-48.png">
@@ -55,7 +55,7 @@
       "about": { "@id": "https://quoc.rubiworkshop.com/#organization" },
       "primaryImageOfPage": "https://quoc.rubiworkshop.com/images/survey/hero-01.jpg",
       "breadcrumb": { "@id": "https://quoc.rubiworkshop.com/survey/#breadcrumb" },
-      "potentialAction": { "@type": "CommunicateAction", "name": "참여하기", "target": "https://quoc.rubiworkshop.com/survey/form/" }
+      "potentialAction": { "@type": "CommunicateAction", "name": "DM으로 참여하기", "target": "https://ig.me/m/quoc_korea" }
     },
     {
       "@type": "BreadcrumbList",
@@ -382,6 +382,16 @@ footer{background:var(--surface);padding-block:64px 40px;font-size:14px;line-hei
 /* 모바일 2단 칸 사이 여백 (텍스트가 붙지 않도록) */
 @media (max-width:760px){#example .cols{--g:20px}}
 
+/* DM 양식 */
+.tpl{margin:0 0 16px;padding:20px 22px;border:1px solid var(--fg);font-family:var(--font);font-size:15px;line-height:24px;white-space:pre-wrap;word-break:keep-all}
+#send .consent{margin-top:12px}
+#send .consent dl{display:grid;grid-template-columns:5.5em 1fr;gap:4px 12px;margin-bottom:14px}
+#send .consent dt,#send .consent dd{padding:0;border:0;font-size:13px;line-height:20px}
+#send .consent dd{color:var(--muted)}
+@media (max-width:640px){#send .consent dl{grid-template-columns:1fr}#send .consent dt{margin-top:6px}}
+#send .consent p{margin:0}
+html:not(.js) .js-only{display:none}
+
 /* 혜택 */
 .benefit .cell h3{font-size:24px;line-height:28px;letter-spacing:var(--ls-title)}
 .benefit .cell h3 small{font-size:12px;letter-spacing:var(--ls-label)}
@@ -406,10 +416,11 @@ footer{background:var(--surface);padding-block:64px 40px;font-size:14px;line-hei
       <li><a href="#example">Example</a></li>
       <li><a href="#benefit">Benefit</a></li>
       <li><a href="#join">Join</a></li>
+      <li><a href="#send">Send</a></li>
     </ul>
     <div class="tools">
       <a class="home" href="../">QUOC Korea</a>
-      <a class="shop" href="form/" data-join="header">참여하기</a>
+      <a class="shop" href="https://ig.me/m/quoc_korea" target="_blank" rel="noopener" data-join="header">DM 보내기</a>
       <button class="icon-btn burger" id="burger" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="drawer"><svg class="ico-menu"><use href="#i-menu"/></svg><svg class="ico-close"><use href="#i-close"/></svg></button>
     </div>
   </div>
@@ -421,6 +432,7 @@ footer{background:var(--surface);padding-block:64px 40px;font-size:14px;line-hei
     <li><a href="#example">Example<small>02</small></a></li>
     <li><a href="#benefit">Benefit<small>03</small></a></li>
     <li><a href="#join">Join<small>04</small></a></li>
+    <li><a href="#send">Send<small>05</small></a></li>
     <li><a href="../">QUOC Korea<small>Home</small></a></li>
   </ul>
 </nav>
@@ -442,14 +454,14 @@ footer{background:var(--surface);padding-block:64px 40px;font-size:14px;line-hei
     <p class="rh-sub">그 한 장면을 들려주세요</p>
     <p class="rh-desc">보내주신 사진과 이야기는 QUOC Korea 인스타그램에 정성껏 소개합니다. 참여해 주신 모든 분께는 QUOC 슈즈 할인쿠폰이나 루비워크샵 적립금을 드립니다.</p>
     <div class="rh-ctas">
-      <a class="rh-btn solid" href="form/" data-join="hero">참여하기 <svg><use href="#i-arrow"/></svg></a>
+      <a class="rh-btn solid" href="https://ig.me/m/quoc_korea" target="_blank" rel="noopener" data-join="hero">DM으로 참여하기 <svg><use href="#i-arrow"/></svg></a>
       <a class="rh-btn" href="#example">게시물 예시 보기</a>
     </div>
   </div>
   <ul class="rh-facts">
     <li><span>참여 혜택</span><b>15% 쿠폰 또는 적립금 2만 원</b></li>
     <li><span>마감</span><b>2026. 12. 13 (일)</b></li>
-    <li><span>보내실 것</span><b>사진 1~3장, 이야기 하나</b></li>
+    <li><span>보내실 곳</span><b>@quoc_korea DM</b></li>
   </ul>
 </section>
 
@@ -475,7 +487,7 @@ footer{background:var(--surface);padding-block:64px 40px;font-size:14px;line-hei
     </div>
     <div class="ex reveal">
       <div class="ex-col sent">
-        <p class="tag">보내주신 것<em>예시</em></p>
+        <p class="tag">DM으로 보내주신 것<em>예시</em></p>
         <div class="ph">
           <figure><img src="../images/survey/example-01.jpg" alt="몸을 낮추고 빠르게 달리는 로드 라이더" loading="lazy" width="1200" height="1800"></figure>
           <figure><img src="../images/survey/example-02.jpg" alt="QUOC 다이얼 슈즈를 신고 벽을 짚은 라이더" loading="lazy" width="1200" height="1800"></figure>
@@ -554,8 +566,10 @@ footer{background:var(--surface);padding-block:64px 40px;font-size:14px;line-hei
       <dd>2026년에 QUOC 슈즈를 신고 달린 라이더 누구나<small>구매처는 상관없습니다.</small></dd>
       <dt>마감</dt>
       <dd>2026년 12월 13일 (일) 자정</dd>
+      <dt>보내실 곳</dt>
+      <dd>QUOC Korea 인스타그램 <a class="link" href="https://ig.me/m/quoc_korea" target="_blank" rel="noopener">@quoc_korea DM</a><small>아래 양식을 복사해 사진과 함께 보내 주세요.</small></dd>
       <dt>보내실 것</dt>
-      <dd>사진 1~3장, 사진에 담긴 이야기 하나, 인스타그램 계정<small>사진 중 한 장 이상에 QUOC 슈즈가 보이면 됩니다. 이야기는 한두 문장이어도 괜찮습니다.</small></dd>
+      <dd>사진 1~3장, 사진에 담긴 이야기 하나, 루비워크샵 회원 아이디<small>사진 중 한 장 이상에 QUOC 슈즈가 보이면 됩니다. 이야기는 한두 문장이어도 괜찮습니다.</small></dd>
       <dt>소개 방식</dt>
       <dd>보내주신 이야기는 모두 @quoc_korea 스토리로 소개하고, 그중 일부를 골라 피드 게시물로 소개합니다.<small>12월 중순부터 차례로 올리며, 게시 전에 편집본을 인스타그램 DM으로 먼저 보내드립니다. 루비워크샵 · 루비서플라이 채널에 함께 소개될 수 있습니다.</small></dd>
       <dt>혜택 지급</dt>
@@ -566,11 +580,58 @@ footer{background:var(--surface);padding-block:64px 40px;font-size:14px;line-hei
   </div>
 </section>
 
+<!-- ===== 05 Send: DM 보내는 법 ===== -->
+<section class="sec" id="send" data-sec>
+  <div class="container spec">
+    <div class="reveal">
+      <p class="kicker">05 · Send</p>
+      <h2>@quoc_korea DM으로<br>보내 주세요</h2>
+      <p class="lead">아래 양식을 복사해 DM 창에 붙여 넣고, 사진 1~3장을 함께 보내 주시면 됩니다. 받은 DM에는 접수 확인 답장을 드립니다.</p>
+      <div class="btns" style="margin-top:28px"><a class="btn solid" href="https://ig.me/m/quoc_korea" target="_blank" rel="noopener" data-join="send">DM 보내기 →</a><button class="btn ghost js-only" type="button" id="copyTpl">양식 복사</button></div>
+      <p class="hint" id="copyMsg" role="status" aria-live="polite" style="margin-top:12px"></p>
+    </div>
+    <div class="reveal">
+      <pre class="tpl" id="tpl">My QUOC 2026 참여합니다
+
+사진 속 그 순간이 왜 기억에 남나요?
+: 
+
+루비워크샵 회원 아이디(또는 가입 이메일)
+: 
+
+받을 혜택 (할인쿠폰 / 적립금)
+: 
+
+아래 게시 · 개인정보 안내에 동의합니다
+: 예</pre>
+      <div class="consent">
+        <b>게시 안내</b>
+        <dl>
+          <dt>소개 채널</dt><dd>QUOC Korea 인스타그램(@quoc_korea) 스토리와 피드, 루비워크샵 · 루비서플라이 채널</dd>
+          <dt>편집 범위</dt><dd>사진 고르기와 비율 맞추기, 밝기 · 색 보정, 문장 다듬기. 본래 뜻은 바꾸지 않으며, 게시 전 편집본을 DM으로 보내드립니다</dd>
+          <dt>저작권</dt><dd>사진과 글의 저작권은 보내주신 분께 있으며, 루비컴퍼니는 QUOC 브랜드 소개 목적으로 게시일로부터 2년까지 사용합니다</dd>
+          <dt>사진 확인</dt><dd>직접 찍었거나 촬영자와 사진 속 분들께 게시를 확인받은 사진만 보내 주세요</dd>
+          <dt>게시 중단</dt><dd>언제든 DM이나 메일로 요청하시면 게시물을 내립니다</dd>
+        </dl>
+      </div>
+      <div class="consent">
+        <b>개인정보 수집 · 이용 안내</b>
+        <dl>
+          <dt>수집 항목</dt><dd>인스타그램 계정, 루비워크샵 회원 아이디(또는 가입 이메일), 보내주신 이야기와 사진</dd>
+          <dt>이용 목적</dt><dd>My QUOC 2026 게시물 제작, 게시 전 확인 연락, 참여 혜택 지급</dd>
+          <dt>보유 기간</dt><dd>회원 아이디는 혜택 지급 후 3개월 이내 파기 (게시물은 위 게시 안내 기간을 따릅니다)</dd>
+        </dl>
+        <p>동의하지 않으실 수 있으며, 이 경우 참여가 어렵습니다. 양식 마지막 줄에 "예"라고 적어 보내 주시면 동의하신 것으로 봅니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 참여 버튼 -->
 <section class="strip" aria-label="참여하기">
   <div class="container">
     <div><p class="eyebrow">My QUOC 2026 · 12. 13 마감</p><h3>올해 QUOC와 함께한<br>한 장면을 보내 주세요.</h3></div>
-    <div class="btns"><a class="btn solid" href="form/" data-join="strip">참여하기 →</a></div>
+    <div class="btns"><a class="btn solid" href="https://ig.me/m/quoc_korea" target="_blank" rel="noopener" data-join="strip">DM 보내기 →</a></div>
   </div>
 </section>
 
@@ -584,7 +645,7 @@ footer{background:var(--surface);padding-block:64px 40px;font-size:14px;line-hei
         <li><a href="#about">About</a></li>
         <li><a href="#example">Example</a></li>
         <li><a href="#benefit">Benefit</a></li>
-        <li><a href="form/">Join</a></li>
+        <li><a href="#send">Send</a></li>
       </ul></div>
       <div><h4>QUOC Korea</h4><ul>
         <li><a href="../">Home</a></li>
@@ -644,9 +705,15 @@ footer{background:var(--surface);padding-block:64px 40px;font-size:14px;line-hei
     }, 5000);
   }
 
-  /* 참여 경로(?ref=pilot 등)를 폼 주소에 이어 붙임: 사전 검증 참여자와 공개 참여자를 시트에서 구분 */
-  const ref = new URLSearchParams(location.search).get('ref');
-  if (ref && /^[\w-]{1,32}$/.test(ref)) document.querySelectorAll('a[href="form/"]').forEach(a => a.href = 'form/?ref=' + encodeURIComponent(ref));
+  /* DM 양식 복사 */
+  const tpl = document.getElementById('tpl'), copyMsg = document.getElementById('copyMsg');
+  document.getElementById('copyTpl').addEventListener('click', async () => {
+    const text = tpl.textContent;
+    try { await navigator.clipboard.writeText(text); }
+    catch (err) { const r = document.createRange(); r.selectNodeContents(tpl); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); }
+    copyMsg.textContent = '양식을 복사했습니다. DM 창에 붙여 넣고 사진과 함께 보내 주세요.';
+    if (typeof gtag === 'function') gtag('event', 'survey_template_copy');
+  });
 
   /* GA4: 섹션 도달, 참여 버튼 */
   const track = (n, p) => { if (typeof gtag === 'function') gtag('event', n, p || {}); };
