@@ -376,7 +376,7 @@ footer{background:var(--surface);padding-block:64px 40px;font-size:14px;line-hei
 .rh-media img{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
 .rh-media img.on{opacity:1}
 .join-ph{margin-top:32px;max-width:360px;aspect-ratio:4/5;overflow:hidden;background:var(--surface)}
-.join-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.join-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 @media (max-width:860px){.join-ph{max-width:none;aspect-ratio:4/3}}
 
 /* 모바일 2단 칸 사이 여백 (텍스트가 붙지 않도록) */
@@ -391,6 +391,10 @@ footer{background:var(--surface);padding-block:64px 40px;font-size:14px;line-hei
 @media (max-width:640px){#send .consent dl{grid-template-columns:1fr}#send .consent dt{margin-top:6px}}
 #send .consent p{margin:0}
 html:not(.js) .js-only{display:none}
+
+/* 01 아래 사진 3장 */
+.duo.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.duo.trio figure{aspect-ratio:4/5}
 
 /* 혜택 */
 .benefit .cell h3{font-size:24px;line-height:28px;letter-spacing:var(--ls-title)}
@@ -475,7 +479,7 @@ html:not(.js) .js-only{display:none}
       <p>처음 100km를 넘긴 날, 친구와 멈춰 선 고갯마루, 비를 맞고 돌아온 출근길처럼 QUOC과 함께한 올해의 이야기를 들려주세요.</p>
     </div>
   </div>
-  <div class="container mt"><div class="duo reveal"><figure><img src="../images/survey/about-01.jpg" alt="강변 다리를 배경으로 자전거에 앉은 라이더" loading="lazy" width="1200" height="1800"></figure><figure><img src="../images/survey/about-02.jpg" alt="숲길 옆을 달리는 로드 라이더" loading="lazy" width="1200" height="1800"></figure></div></div>
+  <div class="container mt"><div class="duo trio reveal"><figure><img src="../images/survey/about-01.jpg" alt="강변 다리를 배경으로 자전거에 앉은 라이더" loading="lazy" width="1200" height="1800"></figure><figure><img src="../images/survey/about-02.jpg" alt="숲길 옆을 달리는 로드 라이더" loading="lazy" width="1200" height="1800"></figure><figure><img src="../images/survey/about-03.jpg" alt="가로수 길을 달리는 로드 라이더" loading="lazy" width="1200" height="1800"></figure></div></div>
 </section>
 
 <!-- ===== 02 Example: 게시물 예시 ===== -->
@@ -558,7 +562,7 @@ html:not(.js) .js-only{display:none}
       <p class="kicker">04 · Join</p>
       <h2>참여 대상과<br>마감 안내</h2>
       <p class="lead">참여 전에 한 번 확인해 주세요. 궁금한 점은 <a class="link" href="https://www.instagram.com/quoc_korea" target="_blank" rel="noopener">@quoc_korea DM</a>이나 <a class="link" href="mailto:help@rubi.kr">help@rubi.kr</a>로 물어봐 주세요.</p>
-      <figure class="join-ph"><img src="../images/survey/join-01.jpg" alt="나무 벤치에 앉아 쉬는 라이더" loading="lazy" width="1200" height="1800"></figure>
+      <figure class="join-ph"><img src="../images/survey/join-01.jpg" alt="창의문로 횡단보도를 지나는 라이더" loading="lazy" width="1200" height="1800"></figure>
     </div>
     <dl class="reveal">
       <dt>대상</dt>
