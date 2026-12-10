@@ -15,10 +15,10 @@
     <image:image><image:loc>https://quoc.rubiworkshop.com/images/brand/03r.jpg</image:loc></image:image>
     <image:image><image:loc>https://quoc.rubiworkshop.com/images/brand/04l.jpg</image:loc></image:image>
     <image:image><image:loc>https://quoc.rubiworkshop.com/images/brand/05r.jpg</image:loc></image:image>
-    <image:image><image:loc>https://quoc.rubiworkshop.com/images/brand/08l.jpg</image:loc></image:image>
-    <image:image><image:loc>https://quoc.rubiworkshop.com/images/brand/08r.jpg</image:loc></image:image>
     <image:image><image:loc>https://quoc.rubiworkshop.com/images/brand/09l.jpg</image:loc></image:image>
     <image:image><image:loc>https://quoc.rubiworkshop.com/images/brand/10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://quoc.rubiworkshop.com/images/care/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://quoc.rubiworkshop.com/images/care/02.jpg</image:loc></image:image>
     <image:image><image:loc>https://quoc.rubiworkshop.com/images/gt3/01.jpg</image:loc></image:image>
     <image:image><image:loc>https://quoc.rubiworkshop.com/images/gt3/02.jpg</image:loc></image:image>
     <image:image><image:loc>https://quoc.rubiworkshop.com/images/gt3/03.jpg</image:loc></image:image>
@@ -52,6 +52,10 @@
     <image:image><image:loc>https://quoc.rubiworkshop.com/images/ride/03.jpg</image:loc></image:image>
     <image:image><image:loc>https://quoc.rubiworkshop.com/images/ride/05.jpg</image:loc></image:image>
     <image:image><image:loc>https://quoc.rubiworkshop.com/images/ride/06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://quoc.rubiworkshop.com/images/showroom/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://quoc.rubiworkshop.com/images/showroom/02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://quoc.rubiworkshop.com/images/warranty/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://quoc.rubiworkshop.com/images/warranty/02.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://quoc.rubiworkshop.com/en/</loc>

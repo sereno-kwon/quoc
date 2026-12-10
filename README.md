@@ -10,6 +10,7 @@ quoc.rubiworkshop.com 원페이지 정적 사이트 (GitHub Pages). parleecycles
 - `tools/build.py` 한국어 페이지, 번역 페이지, sitemap.xml을 한 번에 생성
 - `404.html` 하위 주소(/m3, /gran-tourer, /motion, /ride-seoul, /interview, /size, /dealers 등)를 섹션으로 연결. 예전 /m-pro-lace 주소는 라인업(#range)으로 보냅니다
 - `images/` 섹션별 이미지 (`hero`, `brand`, `m3pro`, `m3air`, `gt3`, `motion`, `ride`). `ride`는 루비워크샵 저널의 QUOC 라이드 서울 사진입니다
+- `images/care`, `images/warranty`는 QUOC 공식 사이트 Our Process 페이지 사진(케어: 슈즈 점검·솔과 힐 패드, 워런티: 라스트·아웃솔 샘플), `images/showroom/01.jpg`는 루비워크샵 쇼룸 페이지 사진, `02.jpg`는 Our Process의 슈즈 사진입니다 (2026-12-10)
 - `.github/image-manifest.txt` + `fetch-images.yml` QUOC 공식 사이트(quoc.cc) CDN 이미지 이전용 워크플로
 
 ## 처음 올릴 때
