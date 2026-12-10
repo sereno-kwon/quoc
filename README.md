@@ -49,6 +49,10 @@ quoc.rubiworkshop.com 원페이지 정적 사이트 (GitHub Pages). parleecycles
 - 운영: 받은 DM마다 접수 확인 답장을 보내고, 시트에 계정 · 회원 아이디 · 혜택 지급 · 게시 상태를 적어 둡니다 (혜택은 인스타그램 계정당 1회). 사전 검증은 3~5명에게 먼저 DM을 받아 막히는 부분과 운영 작업량을 확인하고, 공개 후에는 GA4 이벤트(`survey_join_click`, `survey_template_copy`)와 받은 DM 수, 쓸 수 있는 이야기 수, 반응, 보상 사용률을 봅니다.
 - /my-quoc, /review, /rider-survey 같은 주소는 `404.html`이 소개 페이지로 보냅니다.
 
+## 라인업 순서 (The Range, 2026-12-10)
+- Motion, Escape Road, M3 Pro, M3 Air, Escape Off-Road, Gran Tourer II 순서입니다. 상세 섹션이 있는 Motion · M3는 페이지 안 섹션으로, Escape Road · Escape Off-Road · Gran Tourer II는 루비워크샵 상품 페이지(idx 300, 297, 313)로 연결됩니다.
+- 모델 상세 섹션, 헤더 메뉴, 드로어, 푸터, 히어로 슬라이드도 Motion → M3 → Gran Tourer III 순서입니다. Gran Tourer III 상세 섹션은 남아 있지만 라인업 목록에는 없습니다.
+
 ## 인터뷰 영상 (06 Interview)
 - 유튜브 루비 RUBI 채널(@rubiworkshop)의 QUOC 내한 인터뷰 1편(`OPAKgIw8D5c`, 9:51), 2편(`IClx9DxY5QY`, 12:49)을 넣었습니다 (2026-12-10).
 - 처음에는 유튜브 썸네일(`i.ytimg.com/vi/<ID>/maxresdefault.jpg`)만 불러오고, 누르면 그 자리에서 youtube-nocookie 플레이어가 재생됩니다. 다른 영상을 누르면 앞의 영상은 썸네일로 돌아갑니다. 자바스크립트가 없으면 유튜브 영상 페이지로 이동합니다.
