@@ -2,13 +2,13 @@
 
 quoc.rubiworkshop.com 원페이지 정적 사이트 (GitHub Pages). parleecycles.co.kr, crustbikes.co.kr, bastioncycles.co.kr, tsubasabicycles.co.kr과 같은 구조입니다.
 
-- `index.html` 한국어 원페이지 (QUOC · RANGE · M3 · GRAN TOURER III · MOTION · QUOC RIDE SEOUL · SIZE · STORY · SHOWROOM)
+- `index.html` 한국어 원페이지 (QUOC · RANGE · M3 · GRAN TOURER III · MOTION · QUOC RIDE SEOUL · INTERVIEW · SIZE · STORY · CARE · WARRANTY · SHOWROOM)
 - 디자인은 rubi.kr과 같은 체계(2026-10 리디자인): 영문 Pretendard · 한글 에스코어 드림, 웨이트 400, 흑백과 얇은 라인, 각진 버튼, 라이트/다크 자동. 일본어 페이지는 빌드 시 Noto Sans JP로 바뀝니다.
 - `en/index.html`, `ja/index.html` 영어 · 일본어 페이지 (빌드로 생성, 직접 수정하지 않음)
 - `index.src.html` 편집용 한국어 원본. 사이즈 표는 `{{SIZE_TABLE}}` 자리에 빌드 시 채워집니다 (`tools/build.py` 안의 수치).
 - `i18n/` 번역 사전 (`ko.json` 원문 목록, `en.json` · `ja.json` 원문→번역)
 - `tools/build.py` 한국어 페이지, 번역 페이지, sitemap.xml을 한 번에 생성
-- `404.html` 하위 주소(/m3, /gran-tourer, /motion, /ride-seoul, /size, /dealers 등)를 섹션으로 연결. 예전 /m-pro-lace 주소는 라인업(#range)으로 보냅니다
+- `404.html` 하위 주소(/m3, /gran-tourer, /motion, /ride-seoul, /interview, /size, /dealers 등)를 섹션으로 연결. 예전 /m-pro-lace 주소는 라인업(#range)으로 보냅니다
 - `images/` 섹션별 이미지 (`hero`, `brand`, `m3pro`, `m3air`, `gt3`, `motion`, `ride`). `ride`는 루비워크샵 저널의 QUOC 라이드 서울 사진입니다
 - `.github/image-manifest.txt` + `fetch-images.yml` QUOC 공식 사이트(quoc.cc) CDN 이미지 이전용 워크플로
 
@@ -48,6 +48,13 @@ quoc.rubiworkshop.com 원페이지 정적 사이트 (GitHub Pages). parleecycles
 - 혜택은 게시 여부나 내용과 관계없이 참여 조건(QUOC 슈즈가 보이는 사진 1장 이상, 이야기, 동의)만 보고 지급합니다.
 - 운영: 받은 DM마다 접수 확인 답장을 보내고, 시트에 계정 · 회원 아이디 · 혜택 지급 · 게시 상태를 적어 둡니다 (혜택은 인스타그램 계정당 1회). 사전 검증은 3~5명에게 먼저 DM을 받아 막히는 부분과 운영 작업량을 확인하고, 공개 후에는 GA4 이벤트(`survey_join_click`, `survey_template_copy`)와 받은 DM 수, 쓸 수 있는 이야기 수, 반응, 보상 사용률을 봅니다.
 - /my-quoc, /review, /rider-survey 같은 주소는 `404.html`이 소개 페이지로 보냅니다.
+
+## 인터뷰 영상 (06 Interview)
+- 유튜브 루비 RUBI 채널(@rubiworkshop)의 QUOC 내한 인터뷰 1편(`OPAKgIw8D5c`, 9:51), 2편(`IClx9DxY5QY`, 12:49)을 넣었습니다 (2026-12-10).
+- 처음에는 유튜브 썸네일(`i.ytimg.com/vi/<ID>/maxresdefault.jpg`)만 불러오고, 누르면 그 자리에서 youtube-nocookie 플레이어가 재생됩니다. 다른 영상을 누르면 앞의 영상은 썸네일로 돌아갑니다. 자바스크립트가 없으면 유튜브 영상 페이지로 이동합니다.
+- 검색용 구조화 데이터(`VideoObject`)가 머리 부분 JSON-LD에 영상마다 들어 있습니다. 영상을 바꾸거나 추가할 때는 섹션의 카드(ID 3곳, 길이 2곳), JSON-LD(제목, 설명, 업로드 일시, 길이 `PT9M51S` 형식)를 함께 고칩니다.
+- GA4: 재생 시 `video_play`(video_id, video_title) 이벤트가 갑니다.
+- 메뉴가 하나 늘어 헤더가 햄버거 메뉴로 바뀌는 기준을 1200px에서 1280px로 올렸습니다. 섹션 번호는 Size 07부터 Showroom 11까지 하나씩 밀렸습니다.
 
 ## 링크
 - 헤더 SHOP, 각 모델의 "루비워크샵에서 보기" 버튼: `https://rubiworkshop.com/quoc`
