@@ -54,7 +54,8 @@ quoc.rubiworkshop.com 원페이지 정적 사이트 (GitHub Pages). parleecycles
 - `myquoc-2026/index.html` My QUOC 2026으로 받은 라이더 사진과 이야기를 한 사람씩 정리하는 페이지 (quoc.rubiworkshop.com/myquoc-2026/). 한국어 단독, 빌드 대상이 아니며 직접 편집합니다.
 - 디자인은 대림미술관 The Collectors Part 3 온라인 리플렛 구성과 색을 따릅니다: 라벤더 표지(#848dc4, 부제 #5a4298) → 스토리마다 섹션 하나(바탕 흰색 #ffffff · 연보라 #e7eaf3 · 회색 #eeeeee 순서) → 어두운 마무리 띠(#292929). 서체는 사이트 체계(Pretendard · 에스코어 드림, 웨이트 400) 그대로입니다. 1024px 이상에서는 리플렛을 펼친 지면처럼 표지는 왼쪽 제목 · 오른쪽 목차 루트, 스토리는 왼쪽 장소 이름(스크롤을 따라 내려옴) · 오른쪽 사진과 글로 배치됩니다.
 - 스토리 추가: 파일 안 주석대로 `<section class="room ...">`를 복사해 번호(s01…)와 바탕(t1→t2→t3)을 이어 가고, 배치는 e-side(사진 왼쪽 · 글 오른쪽), e-center(큰 사진 한 장), e-pair(사진 두 장) 중 고릅니다. 사진은 `images/myquoc-2026/`에 둡니다. 표지 목차(`.route`)에 같은 번호로 한 줄 추가하고 `--n`을 스토리 수로 바꿉니다.
-- 지금은 예시 스토리 3개만 있어 `noindex,follow`입니다. 첫 실제 스토리를 올릴 때 예시를 지우고 robots를 `index,follow`로 바꾼 뒤 `python3 tools/build.py`를 실행하면 사이트맵에 들어갑니다.
+- 공개 페이지(`index,follow`)이고 `tools/build.py`가 사이트맵에 넣습니다 (robots가 index일 때만). 스토리를 추가한 뒤 `python3 tools/build.py`를 실행하면 lastmod가 갱신됩니다.
+- 스토리 목록: 01 @_bastiwoong (Jaewoong, M3 Pro, 실내 촬영, 2026-12-19 추가). 사진에 글자가 얹힌 인스타그램 카드 이미지는 4:5 그대로 보이는 배치 A(e-side)를 씁니다.
 - /my-quoc-2026, /rider-stories, /stories 주소는 `404.html`이 이 페이지로 보냅니다 (/my-quoc, /myquoc는 계속 참여 안내 /survey/로).
 - GA4: 스토리 도달 `story_view`(story_id), 참여 안내 클릭 `myquoc_join_click`.
 

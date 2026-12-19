@@ -17,8 +17,8 @@
 <meta name="keywords" content="My QUOC 2026,QUOC 라이더,QUOC 슈즈,라이더 스토리,QUOC 코리아,쿽 슈즈,자전거 슈즈 후기">
 <meta name="theme-color" content="#848dc4">
 <link rel="canonical" href="https://quoc.rubiworkshop.com/myquoc-2026/">
-<!-- 지금은 예시 스토리만 있어 검색에서 뺍니다. 첫 실제 스토리를 올릴 때 "index,follow"로 바꾸면 tools/build.py가 사이트맵에도 넣습니다 -->
-<meta name="robots" content="noindex,follow">
+<!-- 공개 페이지라 검색에 노출합니다. tools/build.py가 사이트맵에 넣습니다 (robots가 index일 때만) -->
+<meta name="robots" content="index,follow">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://quoc.rubiworkshop.com/myquoc-2026/">
@@ -52,8 +52,17 @@
       "inLanguage": "ko-KR",
       "isPartOf": { "@id": "https://quoc.rubiworkshop.com/#website" },
       "about": { "@id": "https://quoc.rubiworkshop.com/#organization" },
-      "primaryImageOfPage": "https://quoc.rubiworkshop.com/images/survey/og.jpg",
-      "breadcrumb": { "@id": "https://quoc.rubiworkshop.com/myquoc-2026/#breadcrumb" }
+      "primaryImageOfPage": "https://quoc.rubiworkshop.com/images/myquoc-2026/s01-1.jpg",
+      "breadcrumb": { "@id": "https://quoc.rubiworkshop.com/myquoc-2026/#breadcrumb" },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "url": "https://quoc.rubiworkshop.com/myquoc-2026/#s01",
+            "item": { "@type": "CreativeWork", "name": "바퀴는 멈춰 있어도, 늘 달리던 그 기분 그대로", "image": "https://quoc.rubiworkshop.com/images/myquoc-2026/s01-1.jpg",
+                      "author": { "@type": "Person", "name": "Jaewoong", "alternateName": "@_bastiwoong", "sameAs": "https://www.instagram.com/_bastiwoong/" },
+                      "about": "QUOC M3 Pro" } }
+        ]
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -141,6 +150,8 @@ header.site.scrolled{border-bottom-color:var(--line)}
 .route{list-style:none;padding:0;margin:clamp(56px,8vw,96px) auto 0;max-width:var(--col);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:relative}
 .route::before{content:"";position:absolute;left:calc(50% / var(--n,3));right:calc(50% / var(--n,3));top:7px;height:1px;background:rgba(255,255,255,.7)}
 .route li{position:relative;padding:0 6px}
+.route li:only-child::before{display:none}
+.route:has(li:only-child)::before{display:none}
 .route a{display:block;padding-top:30px;font-size:14px;line-height:20px}
 .route a::before{content:"";position:absolute;left:50%;top:0;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:var(--lav);border:1px solid #fff;transition:background .2s}
 .route a:hover::before{background:#fff}
@@ -325,10 +336,8 @@ footer{background:#f4f4f4;padding-block:56px 40px;font-size:14px;line-height:20p
       서로 다른 길 위의 장면을 따라가 보세요.</p>
 
     <!-- 목차: 스토리를 추가하면 여기에도 한 줄 추가하고, style의 --n을 스토리 수로 바꿉니다 -->
-    <ol class="route" style="--n:3" aria-label="스토리 목차">
-      <li><a href="#s01"><span class="no">01</span><span class="pl">장소 이름</span><span class="rd">@rider_01</span></a></li>
-      <li><a href="#s02"><span class="no">02</span><span class="pl">장소 이름</span><span class="rd">@rider_02</span></a></li>
-      <li><a href="#s03"><span class="no">03</span><span class="pl">장소 이름</span><span class="rd">@rider_03</span></a></li>
+    <ol class="route" style="--n:1" aria-label="스토리 목차">
+      <li><a href="#s01"><span class="no">01</span><span class="pl">나무 벽과 의자 사이</span><span class="rd">@_bastiwoong</span></a></li>
     </ol>
   </div>
   <p class="band">My QUOC 2026<span>|</span>Rider Stories</p>
@@ -343,102 +352,59 @@ footer{background:#f4f4f4;padding-block:56px 40px;font-size:14px;line-height:20p
   3. 배치는 셋 중 하나를 고릅니다: e-side(사진 왼쪽·글 오른쪽), e-center(큰 사진 한 장), e-pair(사진 두 장).
   4. 사진은 images/myquoc-2026/에 s01-1.jpg처럼 넣고, alt에 사진 내용을 적습니다.
   5. 표지 목차(.route)에도 같은 번호로 한 줄 추가합니다.
-  6. 예시 표시(<span class="tag">예시</span>)는 실제 스토리에서 지웁니다.
 -->
 
-<!-- ===== 01 (배치 A: 사진 왼쪽, 글 오른쪽) ===== -->
+<!-- ===== 01 @_bastiwoong (배치 A) ===== -->
 <section class="room t1" id="s01" aria-labelledby="s01-h">
   <div class="wrap">
     <div class="room-head reveal">
       <span class="no">01</span>
-      <p class="cue">봄, 처음 100km를 넘긴 날</p>
-      <h2 id="s01-h">장소 이름<span class="tag">예시</span></h2>
+      <p class="cue">처음으로 실내에서 촬영한 날</p>
+      <h2 id="s01-h">나무 벽과 의자 사이</h2>
     </div>
     <article class="e-side reveal">
       <figure class="ph">
-        <div class="img"><img src="../images/survey/example-01.jpg" alt="몸을 낮추고 빠르게 달리는 로드 라이더" loading="lazy" width="1200" height="1800" style="object-position:50% 45%"></div>
-        <figcaption>QUOC M3 Air · 2026. 4</figcaption>
+        <div class="img"><img src="../images/myquoc-2026/s01-1.jpg" alt="나무 벽과 의자 사이 실내에서 QUOC M3 Pro 슈즈를 신고 바스티온 로드바이크 페달을 밟는 라이더 Jaewoong" loading="lazy" width="1080" height="1350"></div>
+        <figcaption>QUOC M3 Pro · 2026</figcaption>
       </figure>
       <div>
-        <div class="who"><p class="nm">@rider_01</p><span class="kr">라이더 이름 · 활동 지역</span></div>
-        <h3 class="ttl">다리는 다 풀렸지만, 공기는 남았다</h3>
+        <div class="who"><p class="nm">@_bastiwoong</p><span class="kr">Jaewoong</span></div>
+        <h3 class="ttl">바퀴는 멈춰 있어도, 늘 달리던 그 기분 그대로</h3>
         <div class="txt">
-          <p>라이더가 DM으로 보내 준 이야기를 뜻은 그대로 두고 한두 단락으로 옮깁니다. 사진 속 그 순간이 왜 기억에 남는지가 중심입니다.</p>
-          <p>어디를 달렸는지, 누구와 함께였는지, 그날의 날씨와 길이 어땠는지 같은 장면이 들어가면 좋습니다.</p>
+          <p>2026년을 떠올리면 이 장면이 먼저 생각납니다. 늘 도로 위에서만 함께하던 바스티온과 M3 Pro를 신고, 처음으로 실내에서 촬영을 했던 날입니다.</p>
+          <p>나무 벽과 의자 사이, 바퀴는 멈춰 있는데 사진 속에서는 어딘가로 달려가고 있는 모습이 아직도 신기합니다. 바깥 바람 없이도 페달을 밟는 순간만큼은 늘 달리던 그 기분 그대로였던, 오래 기억에 남을 하루였습니다.</p>
         </div>
         <dl class="meta">
-          <dt>Shoes</dt><dd>QUOC M3 Air</dd>
-          <dt>Place</dt><dd>장소, 지역</dd>
-          <dt>Photo</dt><dd>함께 달린 친구</dd>
+          <dt>Rider</dt><dd><a href="https://www.instagram.com/_bastiwoong/" target="_blank" rel="noopener">@_bastiwoong</a></dd>
+          <dt>Shoes</dt><dd>QUOC M3 Pro</dd>
+          <dt>Bike</dt><dd>Bastion</dd>
+          <dt>Place</dt><dd>실내 촬영</dd>
         </dl>
       </div>
     </article>
   </div>
 </section>
 
-<!-- ===== 02 (배치 B: 가운데, 큰 사진 한 장) ===== -->
-<section class="room t2" id="s02" aria-labelledby="s02-h">
-  <div class="wrap">
-    <div class="room-head reveal">
-      <span class="no">02</span>
-      <p class="cue">여름, 숲길을 지나 고갯마루까지</p>
-      <h2 id="s02-h">장소 이름<span class="tag">예시</span></h2>
-    </div>
-    <article class="e-center reveal">
-      <div class="who"><p class="nm">@rider_02</p><span class="kr">라이더 이름 · 활동 지역</span></div>
-      <figure class="ph">
-        <div class="img"><img src="../images/survey/about-02.jpg" alt="숲길 옆을 달리는 로드 라이더" loading="lazy" width="1200" height="1800"></div>
-        <figcaption>QUOC Escape Road · 2026. 7</figcaption>
-      </figure>
-      <h3 class="ttl">한 줄로 줄인 그날의 장면</h3>
-      <div class="txt">
-        <p>사진 한 장이 강한 스토리는 이 배치를 씁니다. 이야기는 가운데 정렬로 두세 문장 안팎이 읽기 좋습니다.</p>
-      </div>
-      <dl class="meta">
-        <dt>Shoes</dt><dd>QUOC Escape Road</dd>
-        <dt>Place</dt><dd>장소, 지역</dd>
-        <dt>Photo</dt><dd>@rider_02</dd>
-      </dl>
-    </article>
-  </div>
-</section>
+<!--
+  ===== 다른 배치 틀 (복사해서 쓰세요) =====
 
-<!-- ===== 03 (배치 C: 사진 두 장) ===== -->
-<section class="room t3" id="s03" aria-labelledby="s03-h">
-  <div class="wrap">
-    <div class="room-head reveal">
-      <span class="no">03</span>
-      <p class="cue">가을, 강을 따라 돌아온 길</p>
-      <h2 id="s03-h">장소 이름<span class="tag">예시</span></h2>
+  배치 B, 큰 사진 한 장 (데스크톱에서는 가로 16:10으로 잘림, 사진에 글자가 얹힌 카드 이미지는 배치 A를 쓰세요):
+  <section class="room t2" id="s02" aria-labelledby="s02-h">
+    <div class="wrap">
+      <div class="room-head reveal"><span class="no">02</span><p class="cue">안내 문장</p><h2 id="s02-h">장소 이름</h2></div>
+      <article class="e-center reveal">
+        <div class="who"><p class="nm">@계정</p><span class="kr">이름</span></div>
+        <figure class="ph"><div class="img"><img src="../images/myquoc-2026/s02-1.jpg" alt="사진 설명" loading="lazy" width="1080" height="1350"></div><figcaption>QUOC 모델 · 2026</figcaption></figure>
+        <h3 class="ttl">한 줄 제목</h3>
+        <div class="txt"><p>이야기</p></div>
+        <dl class="meta"><dt>Rider</dt><dd>@계정</dd><dt>Shoes</dt><dd>QUOC 모델</dd><dt>Place</dt><dd>장소</dd></dl>
+      </article>
     </div>
-    <article class="e-pair reveal">
-      <div class="pics">
-        <figure class="ph">
-          <div class="img"><img src="../images/survey/about-01.jpg" alt="강변 다리를 배경으로 자전거에 앉은 라이더" loading="lazy" width="1200" height="1800"></div>
-          <figcaption>QUOC Gran Tourer II · 2026. 10</figcaption>
-        </figure>
-        <figure class="ph">
-          <div class="img"><img src="../images/survey/about-03.jpg" alt="가로수 길을 달리는 로드 라이더" loading="lazy" width="1200" height="1800"></div>
-        </figure>
-      </div>
-      <div class="body">
-        <div class="who"><p class="nm">@rider_03</p><span class="kr">라이더 이름 · 활동 지역</span></div>
-        <div>
-          <h3 class="ttl">사진 두세 장으로 이어지는 이야기</h3>
-          <div class="txt">
-            <p>사진을 두세 장 보내 준 라이더는 이 배치를 씁니다. 큰 사진은 장소를, 작은 사진은 슈즈나 함께한 사람처럼 가까운 장면을 두면 잘 어울립니다.</p>
-          </div>
-          <dl class="meta">
-            <dt>Shoes</dt><dd>QUOC Gran Tourer II</dd>
-            <dt>Place</dt><dd>장소, 지역</dd>
-            <dt>Photo</dt><dd>@rider_03</dd>
-          </dl>
-        </div>
-      </div>
-    </article>
-  </div>
-</section>
+  </section>
 
+  배치 C, 사진 두 장: article class="e-pair" 안에
+  <div class="pics"> figure 두 개 </div> 와 <div class="body"> who / (ttl · txt · meta를 감싼 div) </div>
+-->
 </div>
 
 <!-- ===== 마무리 띠 ===== -->
