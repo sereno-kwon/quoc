@@ -216,6 +216,62 @@ header.site.scrolled{border-bottom-color:var(--line)}
 .closing .btn:hover{background:#fff;color:#111}
 .closing .btn svg{width:14px;height:14px}
 
+/* ===== 데스크톱 (1024px 이상): 리플렛을 펼친 지면처럼 ===== */
+@media (min-width:1024px){
+  .wrap{--col:1200px}
+  /* 표지: 왼쪽 제목 · 오른쪽 루트 */
+  .cover{text-align:left;padding-top:clamp(88px,9vw,128px)}
+  .cover .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:clamp(48px,7vw,120px);align-items:start}
+  .cover .wrap>*:not(.route){grid-column:1}
+  .cover .series{font-size:40px}
+  .cover h1{margin-top:clamp(64px,7vw,96px);font-size:clamp(120px,11.5vw,168px);letter-spacing:-5px}
+  .cover .sub{font-size:30px}
+  .cover .intro{margin-left:0;max-width:30em;font-size:17px;line-height:30px}
+  .cover .intro br{display:none}
+  .route{grid-column:2;grid-row:1/span 4;align-self:end;margin:0;max-width:none;grid-auto-flow:row;grid-auto-columns:auto;text-align:left;padding-bottom:8px}
+  .route::before{left:7px;right:auto;top:10px;bottom:40px;width:1px;height:auto}
+  .route li{padding:0 0 36px}
+  .route li:last-child{padding-bottom:0}
+  .route a{padding:0 0 0 44px;font-size:20px;line-height:28px;letter-spacing:-.4px}
+  .route a::before{left:0;top:4px;margin-left:0}
+  .route .no{font-size:12px;margin-bottom:6px}
+  .route .rd{font-size:14px;line-height:20px;margin-top:4px}
+  .cover .band{text-align:left;max-width:calc(1200px + 2 * var(--gutter));margin-inline:auto;padding-inline:var(--gutter);border-top:0;position:relative}
+  .cover .band::before{content:"";position:absolute;left:var(--gutter);right:var(--gutter);top:0;height:1px;background:rgba(255,255,255,.35)}
+
+  /* 스토리: 왼쪽 방 이름(따라 내려옴) · 오른쪽 사진과 글 */
+  .room{padding:clamp(96px,9vw,144px) 0}
+  .room .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(40px,5vw,80px);align-items:start}
+  .room-head{text-align:left;margin:0;position:sticky;top:calc(var(--header-h) + 48px)}
+  .room-head h2{font-size:clamp(44px,4.4vw,60px);line-height:1.05}
+  .room-head .tag{display:table;margin:14px 0 0}
+
+  /* 배치 A: 사진을 크게 */
+  .e-side{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,3.5vw,56px);align-items:end}
+  /* 배치 B: 가로로 넓게 자른 사진 한 장, 글은 아래 2단 */
+  .e-center{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:clamp(32px,3.5vw,56px)}
+  .e-center .ph{grid-column:1/-1;grid-row:1;max-width:none;margin:0 0 36px}
+  .e-center .ph .img{aspect-ratio:16/10}
+  .e-center .ph figcaption{text-align:left}
+  .e-center .who{grid-column:1;grid-row:2/span 3}
+  .e-center .who .nm{justify-content:flex-start}
+  .e-center .who .kr{margin-left:20px}
+  .e-center .ttl,.e-center .txt,.e-center .meta{grid-column:2;max-width:none;margin-inline:0}
+  .e-center .ttl{grid-row:2;align-self:start;margin-top:0}
+  .e-center .txt{grid-row:3}
+  .e-center .meta{grid-row:4}
+  /* 배치 C */
+  .e-pair .pics{grid-template-columns:1.3fr 1fr;margin-bottom:40px}
+  .e-pair .pics .ph:last-child{margin-top:clamp(120px,12vw,180px)}
+  .e-pair .body{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(32px,3.5vw,56px)}
+
+  /* 마무리 띠: 왼쪽 문장 · 오른쪽 버튼 */
+  .closing{text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:48px;padding-inline:max(var(--gutter),calc((100% - 1200px) / 2))}
+  .closing h2{font-size:30px}
+  .closing p{grid-column:1}
+  .closing .btn{grid-column:2;grid-row:1/span 2;margin-top:0}
+}
+
 /* 푸터 (사이트 공통) */
 footer{background:#f4f4f4;padding-block:56px 40px;font-size:14px;line-height:20px;color:var(--ink)}
 .fwrap{max-width:1440px;margin:0 auto;padding-inline:clamp(16px,4vw,56px)}
