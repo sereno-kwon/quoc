@@ -148,10 +148,12 @@ def sitemap(html):
     # 라이더 스토리(/myquoc-2026/)는 robots가 index로 바뀐 뒤에만 넣습니다 (예시만 있는 동안은 noindex)
     mq = ROOT / 'myquoc-2026/index.html'
     if mq.exists() and re.search(r'name="robots" content="index', mq.read_text()):
-        subs.append(('myquoc-2026/', '0.6', 'images/myquoc-2026/s01-1.jpg'))
+        # 스토리 사진을 모두 이미지 항목으로 넣습니다
+        subs.append(('myquoc-2026/', '0.6', sorted(set(re.findall(r'images/myquoc-2026/[\w.-]+\.(?:jpg|png|webp)', mq.read_text())))))
     for p, pri, img in subs:
+        imgs_x = ''.join(f'\n    <image:image><image:loc>{SITE}{i}</image:loc></image:image>' for i in ([img] if isinstance(img, str) else img))
         urls.append(f'  <url>\n    <loc>{SITE}{p}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>{pri}</priority>'
-                    f'\n    <image:image><image:loc>{SITE}{img}</image:loc></image:image>\n  </url>')
+                    f'{imgs_x}\n  </url>')
     x = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
          'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
          + '\n'.join(urls) + '\n</urlset>\n')

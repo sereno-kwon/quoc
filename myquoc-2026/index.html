@@ -60,7 +60,11 @@
           { "@type": "ListItem", "position": 1, "url": "https://quoc.rubiworkshop.com/myquoc-2026/#s01",
             "item": { "@type": "CreativeWork", "name": "바퀴는 멈춰 있어도, 늘 달리던 그 기분 그대로", "image": "https://quoc.rubiworkshop.com/images/myquoc-2026/s01-1.jpg",
                       "author": { "@type": "Person", "name": "Jaewoong", "alternateName": "@_bastiwoong", "sameAs": "https://www.instagram.com/_bastiwoong/" },
-                      "about": "QUOC M3 Pro" } }
+                      "about": "QUOC M3 Pro" } },
+          { "@type": "ListItem", "position": 2, "url": "https://quoc.rubiworkshop.com/myquoc-2026/#s02",
+            "item": { "@type": "CreativeWork", "name": "하얀 새 신발 덕분에 유난히 반짝였던 밤", "image": "https://quoc.rubiworkshop.com/images/myquoc-2026/s02-1.jpg",
+                      "author": { "@type": "Person", "name": "Seoyeon", "alternateName": "@5ri_psy2997", "sameAs": "https://www.instagram.com/5ri_psy2997/" },
+                      "about": "QUOC Motion" } }
         ]
       }
     },
@@ -200,6 +204,7 @@ header.site.scrolled{border-bottom-color:var(--line)}
 /* 배치 A: 사진 왼쪽, 글 오른쪽 */
 .e-side{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:start}
 .e-side .ph .img{aspect-ratio:4/5}
+.e-side.flip>.ph{order:2}
 /* 배치 B: 가운데 정렬, 큰 사진 한 장 */
 .e-center{text-align:center}
 .e-center .who .nm{justify-content:center}
@@ -259,6 +264,7 @@ header.site.scrolled{border-bottom-color:var(--line)}
 
   /* 배치 A: 사진을 크게 */
   .e-side{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,3.5vw,56px);align-items:end}
+  .e-side.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
   /* 배치 B: 가로로 넓게 자른 사진 한 장, 글은 아래 2단 */
   .e-center{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:clamp(32px,3.5vw,56px)}
   .e-center .ph{grid-column:1/-1;grid-row:1;max-width:none;margin:0 0 36px}
@@ -336,8 +342,9 @@ footer{background:#f4f4f4;padding-block:56px 40px;font-size:14px;line-height:20p
       서로 다른 길 위의 장면을 따라가 보세요.</p>
 
     <!-- 목차: 스토리를 추가하면 여기에도 한 줄 추가하고, style의 --n을 스토리 수로 바꿉니다 -->
-    <ol class="route" style="--n:1" aria-label="스토리 목차">
+    <ol class="route" style="--n:2" aria-label="스토리 목차">
       <li><a href="#s01"><span class="no">01</span><span class="pl">나무 벽과 의자 사이</span><span class="rd">@_bastiwoong</span></a></li>
+      <li><a href="#s02"><span class="no">02</span><span class="pl">집에 가는 밤길</span><span class="rd">@5ri_psy2997</span></a></li>
     </ol>
   </div>
   <p class="band">My QUOC 2026<span>|</span>Rider Stories</p>
@@ -379,6 +386,36 @@ footer{background:#f4f4f4;padding-block:56px 40px;font-size:14px;line-height:20p
           <dt>Shoes</dt><dd>QUOC M3 Pro</dd>
           <dt>Bike</dt><dd>Bastion</dd>
           <dt>Place</dt><dd>실내 촬영</dd>
+        </dl>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== 02 @5ri_psy2997 (배치 A, 좌우 바꿈: flip) ===== -->
+<section class="room t2" id="s02" aria-labelledby="s02-h">
+  <div class="wrap">
+    <div class="room-head reveal">
+      <span class="no">02</span>
+      <p class="cue">Motion을 처음 손에 넣은 날</p>
+      <h2 id="s02-h">집에 가는 밤길</h2>
+    </div>
+    <article class="e-side flip reveal">
+      <figure class="ph">
+        <div class="img"><img src="../images/myquoc-2026/s02-1.jpg" alt="밤길에 주저앉아 하얀 QUOC Motion 슈즈를 신은 발을 카메라 앞으로 내민 라이더 Seoyeon" loading="lazy" width="1080" height="1350"></div>
+        <figcaption>QUOC Motion · 2026</figcaption>
+      </figure>
+      <div>
+        <div class="who"><p class="nm">@5ri_psy2997</p><span class="kr">Seoyeon</span></div>
+        <h3 class="ttl">하얀 새 신발 덕분에 유난히 반짝였던 밤</h3>
+        <div class="txt">
+          <p>처음으로 Motion을 손에 넣은 날, 집에 가는 길을 못 참고 바로 신고 나왔습니다.</p>
+          <p>밤길 한가운데 주저앉아 발부터 쭉 내밀고 찍은 이 사진에 그날의 들뜬 마음이 그대로 담겨 있는 것 같아서 선택했습니다. 하얀 새 신발 덕분에 어두운 밤도 유난히 반짝였던 날이었습니다.</p>
+        </div>
+        <dl class="meta">
+          <dt>Rider</dt><dd><a href="https://www.instagram.com/5ri_psy2997/" target="_blank" rel="noopener">@5ri_psy2997</a></dd>
+          <dt>Shoes</dt><dd>QUOC Motion</dd>
+          <dt>Place</dt><dd>집에 가는 밤길</dd>
         </dl>
       </div>
     </article>
