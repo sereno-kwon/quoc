@@ -144,7 +144,12 @@ def sitemap(html):
             u += ''.join(f'\n    <image:image><image:loc>{SITE}{i}</image:loc></image:image>' for i in imgs)
         urls.append(u + '\n  </url>')
     # 한국어 단독 하위 페이지 (빌드 대상 아님, 직접 편집)
-    for p, pri, img in [('ambassador/', '0.7', 'images/ambassador/og.jpg'), ('survey/', '0.6', 'images/survey/og.jpg')]:
+    subs = [('ambassador/', '0.7', 'images/ambassador/og.jpg'), ('survey/', '0.6', 'images/survey/og.jpg')]
+    # 라이더 스토리(/myquoc-2026/)는 robots가 index로 바뀐 뒤에만 넣습니다 (예시만 있는 동안은 noindex)
+    mq = ROOT / 'myquoc-2026/index.html'
+    if mq.exists() and re.search(r'name="robots" content="index', mq.read_text()):
+        subs.append(('myquoc-2026/', '0.6', 'images/survey/og.jpg'))
+    for p, pri, img in subs:
         urls.append(f'  <url>\n    <loc>{SITE}{p}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>{pri}</priority>'
                     f'\n    <image:image><image:loc>{SITE}{img}</image:loc></image:image>\n  </url>')
     x = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
