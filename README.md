@@ -33,19 +33,20 @@ quoc.rubiworkshop.com 원페이지 정적 사이트 (GitHub Pages). parleecycles
 
 빌드에는 `beautifulsoup4`가 필요합니다 (`pip install beautifulsoup4`).
 
-## 앰버서더 모집 페이지
-- `ambassador/index.html` 2027 QUOC 앰버서더 모집 (quoc.rubiworkshop.com/ambassador/). 한국어 단독 페이지라 빌드 대상이 아니며 직접 편집합니다. 내용은 루비컴퍼니 인플루언서(앰버서더) 계약서 기준입니다.
+## QUOC Rider 모집 페이지
+- `ambassador/index.html` 2027 QUOC Rider(후원 라이더) 모집 (quoc.rubiworkshop.com/ambassador/). 한국어 단독 페이지라 빌드 대상이 아니며 직접 편집합니다. 활동, 혜택, 약속, FAQ는 「2027 QUOC 스폰서십 계약서」 기준이며(2026-12-21, 이전엔 앰버서더 계약서 기준), 계약서를 고치면 이 페이지와 /document/를 함께 고칩니다.
+- 본문 사진은 QUOC 라이드 서울 사진(`images/ride/`)을 씁니다: About 02 · 03, 활동 카드 06 · 04 · 05. 히어로는 `images/hero/01.jpg` 그대로입니다.
 - 지원서는 `data-endpoint`가 비어 있으면 help@rubi.kr 메일로 열리고, `tools/ambassador-apply.gs`를 Apps Script 웹앱으로 배포해 주소를 넣으면 구글 시트에 쌓이고 알림 메일이 옵니다.
-- 사이트맵 항목은 `tools/build.py`가 함께 씁니다. /ambassadors, /influencer 같은 주소는 `404.html`이 이 페이지로 보냅니다.
+- 사이트맵 항목은 `tools/build.py`가 함께 씁니다. /ambassadors, /influencer, /quoc-rider, /rider 같은 주소는 `404.html`이 이 페이지로 보냅니다.
 
 ## 2027 QUOC 스폰서십 계약서 온라인 체결 (/document/)
 - `document/index.html` QUOC Rider 후원 계약서 전문과 온라인 체결 양식 (quoc.rubiworkshop.com/document/). 한국어 단독, 빌드 대상이 아니며 직접 편집합니다. 구성은 요헤미티 온라인 세일즈 가이던스(yohemite.rubisupply.com)의 계약 조건 아코디언 + 참여 확정 양식을 따릅니다.
 - 계약서는 「2027 QUOC 스폰서십 계약서」 PDF(제1조~제14조, 별지 1~3)를 그대로 옮기고, 온라인 체결을 위해 바꾼 곳은 세 군데입니다: 제1조 제2항(1월 1일 이후 체결 시 "제15조에 따른 계약 체결일"부터), 제13조 제4항(서명한 계약서 대신 주고받은 전자문서 보관), 제15조 신설(전자적 체결 및 보관). 판 표기는 "2026년 12월 21일 온라인 판"이며, 계약서를 고치면 판 날짜(머리, 02 Contract, 동의 항목, 문구 틀, 스크립트의 문구)를 함께 바꿉니다.
-- 체결 순서: 담당자가 제14조 조건을 채운 링크를 보냄 → 라이더가 정보 입력과 동의 후 본인 인스타그램 계정에서 @quoc_korea DM(또는 본인 이메일에서 help@rubi.kr)으로 청약 문구 전송 → 후원사가 라이더 이메일로 승낙 메일과 계약서 PDF 발송, 발송일이 계약 체결일. 계약서 PDF는 페이지의 "계약서 PDF로 저장"(인쇄)으로 만들고, 받은 청약 문구와 함께 보관합니다.
+- 체결 순서: 담당자가 제14조 조건을 채운 링크를 보냄 → 라이더가 정보 입력과 동의 후 본인 카카오톡 계정에서 루비워크샵 카카오톡 채널(https://pf.kakao.com/_qxgqDxd/chat, 또는 본인 이메일에서 help@rubi.kr)로 청약 문구 전송 → 후원사가 라이더 이메일로 승낙 메일과 계약서 PDF 발송, 발송일이 계약 체결일. 계약서 PDF는 페이지의 "계약서 PDF로 저장"(인쇄)으로 만들고, 받은 청약 문구와 함께 보관합니다.
 - 개인별 링크: `https://quoc.rubiworkshop.com/document/?model=M3%20Pro&color=White&size=42&qty=1&date=2027-03-15&goal=...&post=...&due=...&support=없음` 처럼 제14조 후원사 기재 칸(model, color, size, qty, date, goal, post, due, support)을 주소 값으로 넣으면 미리 채워지고 잠깁니다. 값은 URL 인코딩합니다.
 - 만 19세 미만은 생년월일로 걸러 온라인 체결을 막고, 별지 2 법정대리인 동의서를 포함한 계약서로 따로 체결합니다.
 - 선정된 라이더에게만 링크로 보내는 페이지라 `noindex,follow`이며 사이트맵에 넣지 않습니다. /contract, /agreement, /ambassador-contract 주소는 `404.html`이 이 페이지로 보냅니다. 모집 페이지 05 Process의 "미팅과 계약" 칸에서 링크합니다.
-- GA4: `contract_copy`, `contract_dm_click`, `contract_mail_click`, `contract_print`.
+- GA4: `contract_copy`, `contract_kakao_click`, `contract_mail_click`, `contract_print`.
 
 ## My QUOC 2026 (라이더 참여 이벤트)
 - 목적: 실제 QUOC 라이더의 사진과 그 순간의 기억을 소개해 다른 라이더의 공감과 참여를 이끄는 것. 제품 평가나 고객 조사가 아니므로 사이즈 · 주행거리 · 추천 점수 · 장단점 항목은 받지 않습니다.
