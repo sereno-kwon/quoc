@@ -41,9 +41,12 @@ quoc.rubiworkshop.com 원페이지 정적 사이트 (GitHub Pages). parleecycles
 
 ## 2027 QUOC 스폰서십 계약서 온라인 체결 (/document/)
 - `document/index.html` QUOC Rider 후원 계약서 전문과 온라인 체결 양식 (quoc.rubiworkshop.com/document/). 한국어 단독, 빌드 대상이 아니며 직접 편집합니다. 구성은 요헤미티 온라인 세일즈 가이던스(yohemite.rubisupply.com)의 계약 조건 아코디언 + 참여 확정 양식을 따릅니다.
-- 계약서는 「2027 QUOC 스폰서십 계약서」 PDF(제1조~제14조, 별지 1~3)를 그대로 옮기고, 온라인 체결을 위해 바꾼 곳은 세 군데입니다: 제1조 제2항(1월 1일 이후 체결 시 "제15조에 따른 계약 체결일"부터), 제13조 제4항(서명한 계약서 대신 주고받은 전자문서 보관), 제15조 신설(전자적 체결 및 보관). 판 표기는 "2026년 12월 21일 온라인 판"이며, 계약서를 고치면 판 날짜(머리, 02 Contract, 동의 항목, 문구 틀, 스크립트의 문구)를 함께 바꿉니다.
-- 체결 순서: 담당자가 제14조 조건을 채운 링크를 보냄 → 라이더가 정보 입력과 동의 후 본인 카카오톡 계정에서 루비워크샵 카카오톡 채널(https://pf.kakao.com/_qxgqDxd/chat, 또는 본인 이메일에서 help@rubi.kr)로 청약 문구 전송 → 후원사가 라이더 이메일로 승낙 메일과 계약서 PDF 발송, 발송일이 계약 체결일. 계약서 PDF는 페이지의 "계약서 PDF로 저장"(인쇄)으로 만들고, 받은 청약 문구와 함께 보관합니다.
-- 개인별 링크: `https://quoc.rubiworkshop.com/document/?model=M3%20Pro&color=White&size=42&qty=1&date=2027-03-15&goal=...&post=...&due=...&support=없음` 처럼 제14조 후원사 기재 칸(model, color, size, qty, date, goal, post, due, support)을 주소 값으로 넣으면 미리 채워지고 잠깁니다. 값은 URL 인코딩합니다.
+- 계약서는 「2027 QUOC 스폰서십 계약서」 PDF(제1조~제14조, 별지 1~3)에 온라인 체결용 제15조를 더한 것입니다. 판 표기는 "2026년 12월 22일 온라인 판"이며, 계약서를 고치면 `document/index.html`의 판 날짜(머리, 요약, 02 Contract, 동의 항목)와 `document/contract.js`의 `EDITION`, `EDITION_KO`, 두 화면의 `contract.js?v=`를 함께 바꿉니다. 판이 바뀌면 이전에 보낸 최종 조건 링크는 쓸 수 없습니다.
+- 2026-12-22 변경: 라이더 정보 제출과 루비 조건 작성 분리(제14조, 제15조), 후원 표시는 필요한 콘텐츠에만(제4조, 별지 3), 라이드 행사 연간 2회 이상 참여 필수(제3조 제6항).
+- 체결 순서: 라이더가 /document/에서 본인 정보만 제출(청약 아님) → 루비 멤버가 /document/manage/에서 지급 제품과 개별 합의 조건을 더해 최종 조건 링크 전송 → 라이더가 링크에서 확인하고 동의 문구 전송(청약) → 루비 멤버가 같은 화면에서 문구를 대조한 뒤 승낙 메일과 계약서 PDF 발송(승낙, 발송일이 계약 체결일). 문구는 루비워크샵 카카오톡 채널(https://pf.kakao.com/_qxgqDxd/chat)이나 help@rubi.kr로 받습니다.
+- `document/manage/index.html` 루비 멤버용 내부 화면. 로그인은 없지만 자료를 담거나 저장하지 않으며, 붙여 넣은 내용은 그 브라우저 안에서만 처리됩니다. `noindex,nofollow`이고 다른 페이지에서 링크하지 않으며 통계 태그도 넣지 않습니다. 계약서 PDF 본문은 /document/에서 불러와 채우므로 따로 고칠 필요가 없습니다.
+- `document/contract.js` 두 화면이 함께 쓰는 문구 틀과 대조 규칙.
+- 최종 조건 링크는 `/document/#c=...` 형식이며 조건만 담고 개인정보는 넣지 않습니다. 예전 `?model=...` 링크는 더 이상 조건을 채우지 않습니다.
 - 만 19세 미만은 생년월일로 걸러 온라인 체결을 막고, 별지 2 법정대리인 동의서를 포함한 계약서로 따로 체결합니다.
 - 선정된 라이더에게만 링크로 보내는 페이지라 `noindex,follow`이며 사이트맵에 넣지 않습니다. /contract, /agreement, /ambassador-contract 주소는 `404.html`이 이 페이지로 보냅니다. 모집 페이지 05 Process의 "미팅과 계약" 칸에서 링크합니다.
 - GA4: `contract_copy`, `contract_kakao_click`, `contract_mail_click`, `contract_print`.

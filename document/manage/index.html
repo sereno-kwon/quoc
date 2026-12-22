@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>QUOC Rider 계약 관리 | 루비 내부용</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" sizes="48x48" href="../../images/favicon-48.png">
+<style>
+/* 루비 멤버용 화면. 개인정보를 다루므로 통계 태그를 넣지 않고, 입력 내용을 저장하거나 전송하지 않습니다 */
+@font-face{font-family:"RubiLatin";font-weight:400;font-display:swap;src:url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Regular.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-2199,U+2212,U+2215}
+@font-face{font-family:"RubiKo";font-weight:400;font-display:swap;src:url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-4Regular.woff") format("woff")}
+:root{--bg:#fff;--surface:#f4f4f4;--fg:#101114;--muted:#6e6f73;--line:#e3e3e3;--field:#8b8c90;--accent:#c9a36a;--font:"RubiLatin","RubiKo","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#101114;--surface:#1a1b1f;--fg:#f2f2f2;--muted:#9a9ba0;--line:#2a2b30;--field:#6d6e74;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/24px var(--font);letter-spacing:-.3px;font-synthesis:none;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,h4,b,strong,th{font-weight:400}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+main{max-width:920px;margin:0 auto;padding:48px clamp(16px,4vw,40px) 96px}
+h1{font-size:28px;line-height:34px;letter-spacing:-1px}
+.lead{color:var(--muted);margin-top:12px;max-width:62ch}
+.step{margin-top:56px;border-top:1px solid var(--fg);padding-top:24px}
+.step h2{font-size:20px;line-height:28px;letter-spacing:-.6px}
+.step>.lead{margin:6px 0 20px;font-size:14px;line-height:22px}
+label,.lab{display:block;font-size:13px;line-height:18px;color:var(--muted);margin-bottom:8px}
+input,textarea{width:100%;background:transparent;border:1px solid var(--field);border-radius:0;padding:10px 12px;font-size:15px;line-height:22px}
+textarea{min-height:150px;resize:vertical}
+textarea[readonly]{background:var(--surface);border-color:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px 16px}
+.grid>*{grid-column:span 2}.grid>.w3{grid-column:span 3}.grid>.full{grid-column:1/-1}
+.grid textarea{min-height:96px}
+.hint{font-size:13px;line-height:20px;color:var(--muted);margin-top:8px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;font-size:14px;line-height:20px;border:1px solid currentColor;background:transparent;cursor:pointer;text-decoration:none}
+.btn.solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.msg{margin-top:14px;padding:12px 14px;background:var(--surface);font-size:14px;line-height:22px}
+.msg:empty{display:none}
+.msg.bad{outline:1px solid var(--fg)}
+.msg ul{padding-left:1.2em;margin-top:4px}
+dl.kv{display:grid;grid-template-columns:9em 1fr;margin-top:16px;border-top:1px solid var(--line)}
+.kv dt,.kv dd{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:22px}
+.kv dt{color:var(--muted)}
+.out{margin-top:24px}
+details.re{margin-bottom:20px;font-size:14px}
+details.re summary{cursor:pointer}
+details.re div{padding-top:12px}
+@media (max-width:640px){.grid>*,.grid>.w3{grid-column:1/-1}dl.kv{grid-template-columns:7em 1fr}}
+#paper{display:none}
+
+/* 계약서 PDF */
+@media print{
+  @page{size:A4;margin:20mm 20mm 18mm}
+  body{background:#fff;color:#101114;font-size:11pt;line-height:1.62;letter-spacing:-.2px}
+  main{display:none}
+  #paper{display:block}
+  #paper h1{font-size:20pt;line-height:1.3}
+  #paper .psub{color:#55565a;margin:2mm 0 8mm}
+  #paper .preamble{margin:0 0 6mm}
+  #paper h2{font-size:13pt;line-height:1.4;margin:9mm 0 3mm;break-after:avoid}
+  #paper table{width:100%;border-collapse:collapse;border-top:1px solid #101114}
+  #paper th,#paper td{text-align:left;vertical-align:top;padding:2mm 0;border-bottom:1px solid #d5d5d5}
+  #paper th{width:50mm;color:#55565a;padding-right:4mm}
+  #paper tr{break-inside:avoid}
+  #paper .art{border-top:1px solid #d5d5d5;padding:4mm 0}
+  #paper .art h3{font-size:12pt;line-height:1.5;margin:0 0 2mm;break-after:avoid}
+  #paper .art h3 small{font-size:11pt;color:#55565a;margin-right:3mm}
+  #paper ol{padding-left:6mm}#paper ul{padding-left:5mm}
+  #paper li{margin-bottom:1.4mm;orphans:2;widows:2}
+  #paper dl{display:grid;grid-template-columns:32mm 1fr;gap:1.4mm 4mm}
+  #paper dt{color:#55565a}
+  #paper dd ul{margin:0}
+  #paper h4{font-size:11pt;margin:4mm 0 1.5mm;break-after:avoid}
+  #paper h4 small{font-size:11pt;color:#55565a;margin-right:2mm}
+  #paper .ex{border:1px solid #d5d5d5;padding:2mm 3mm;margin-bottom:2mm}
+  #paper .ex span{color:#55565a;margin-right:3mm}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>QUOC Rider 계약 관리</h1>
+  <p class="lead">루비 멤버용 화면입니다. 라이더가 보낸 정보에 지급 제품과 따로 합의한 조건을 더해 최종 조건을 보내고, 동의를 받으면 같은 내용으로 승낙 메일과 계약서 PDF를 만듭니다. 입력한 내용은 저장되지 않으며 창을 닫거나 새로 고치면 지워집니다.</p>
+  <noscript><p class="msg bad">자바스크립트를 켜야 사용할 수 있습니다.</p></noscript>
+
+  <section class="step">
+    <h2>1. 라이더 정보</h2>
+    <p class="lead">카카오톡이나 이메일로 받은 정보 제출 문구를 그대로 붙여 넣어 주세요. 카카오톡에서 문구가 접혀 있으면 "전체보기"로 연 뒤 복사합니다.</p>
+    <label for="m-info">정보 제출 문구</label>
+    <textarea id="m-info" autocomplete="off" spellcheck="false" placeholder="[2027 QUOC Rider 정보 제출]"></textarea>
+    <div class="msg" id="m-info-msg" aria-live="polite"></div>
+    <dl class="kv" id="m-info-view" hidden></dl>
+  </section>
+
+  <section class="step">
+    <h2>2. 최종 조건</h2>
+    <p class="lead">프로필 표시, 게시물, 피드백, 라이드 행사 같은 공통 활동은 계약서 본문에 있어 적지 않습니다.</p>
+    <details class="re"><summary>이미 보낸 최종 조건 불러오기</summary><div><label for="m-load">라이더에게 보낸 안내 문구나 확인 링크</label><textarea id="m-load" style="min-height:80px" autocomplete="off" spellcheck="false"></textarea><p class="hint" id="m-load-msg" aria-live="polite">창을 닫았다가 동의 문구를 받은 뒤 이어서 할 때 씁니다. 1번 문구도 다시 붙여 넣어 주세요.</p></div></details>
+    <div class="grid" id="m-cond">
+      <div class="w3"><label for="m-model">모델</label><input id="m-model" list="m-models" maxlength="60" autocomplete="off"></div>
+      <div class="w3"><label for="m-color">컬러</label><input id="m-color" maxlength="40" autocomplete="off"></div>
+      <div><label for="m-size">사이즈 (EU)</label><input id="m-size" inputmode="decimal" maxlength="10" autocomplete="off"></div>
+      <div><label for="m-qty">수량 (족)</label><input id="m-qty" inputmode="numeric" maxlength="3" value="1" autocomplete="off"></div>
+      <div><label for="m-date">지급일</label><input id="m-date" maxlength="20" placeholder="2027-01-15" autocomplete="off"></div>
+      <div class="full"><label for="m-terms">개별 합의 조건 (선택)</label><textarea id="m-terms" maxlength="1000" placeholder="이 라이더와 따로 합의한 조건만 한 줄에 하나씩"></textarea><p class="hint">비워 두면 계약서에 '없음'으로 들어갑니다.</p></div>
+    </div>
+    <datalist id="m-models"><option value="Motion"></option><option value="Escape Road"></option><option value="M3 Pro"></option><option value="M3 Air"></option><option value="Escape Off-Road"></option><option value="Gran Tourer II"></option></datalist>
+    <div class="msg" id="m-cond-msg" aria-live="polite"></div>
+    <div class="btns"><button class="btn solid" type="button" id="m-make">최종 조건 안내 만들기</button></div>
+    <div class="out" id="m-send" hidden>
+      <label for="m-guide">라이더에게 보낼 안내 문구</label>
+      <textarea id="m-guide" readonly style="min-height:240px"></textarea>
+      <div class="btns"><button class="btn solid" type="button" data-copy="m-guide">안내 문구 복사</button><a class="btn" id="m-open" target="_blank" rel="noopener">라이더 화면 미리 보기</a></div>
+      <p class="hint">링크에는 최종 조건만 들어 있고 라이더의 개인정보는 들어 있지 않습니다. 할인율이나 지급 내역은 비밀 유지 대상이니 해당 라이더에게만 보내 주세요.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <h2>3. 동의 확인</h2>
+    <p class="lead">라이더가 보낸 최종 동의 문구를 붙여 넣으면 보낸 최종 조건과 같은지 대조합니다. 본인 계정에서 온 메시지인지는 직접 확인해 주세요.</p>
+    <label for="m-final">최종 동의 문구</label>
+    <textarea id="m-final" autocomplete="off" spellcheck="false" placeholder="[2027 QUOC 스폰서십 계약 최종 동의]"></textarea>
+    <div class="msg" id="m-final-msg" aria-live="polite"></div>
+  </section>
+
+  <section class="step" id="m-accept" hidden>
+    <h2>4. 승낙 메일과 계약서 PDF</h2>
+    <p class="lead">승낙 메일을 보내는 날이 계약 체결일입니다. PDF를 저장해 메일에 첨부한 뒤 같은 날 보내 주세요.</p>
+    <div class="grid"><div class="w3"><label for="m-day">승낙 메일 발송일 (계약 체결일)</label><input id="m-day" type="date"></div><div class="w3"><label for="m-to">받는 사람</label><input id="m-to" readonly></div></div>
+    <div class="out"><label for="m-subject">제목</label><input id="m-subject" readonly></div>
+    <div class="out"><label for="m-mail">본문</label><textarea id="m-mail" readonly style="min-height:420px"></textarea></div>
+    <div class="btns"><button class="btn solid" type="button" id="m-pdf">계약서 PDF 저장</button><button class="btn" type="button" data-copy="m-mail">메일 본문 복사</button><a class="btn" id="m-mailto">메일 앱으로 열기</a></div>
+    <div class="msg" id="m-pdf-msg" aria-live="polite"></div>
+  </section>
+</main>
+<div id="paper"></div>
+
+<script src="../contract.js?v=20261222"></script>
+<script>
+(() => {
+  const Q = window.QRC, $ = id => document.getElementById(id);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const COND = ['model', 'color', 'size', 'qty', 'date'];
+  const LABEL = { model: '모델', color: '컬러', size: '사이즈', qty: '수량', date: '지급일' };
+  const REQ = Q.RIDER.filter(([k]) => k !== 'memo');
+  let rider = null, sent = null, agreed = null;
+
+  const show = (id, text, bad, list) => { const e = $(id); e.className = 'msg' + (bad ? ' bad' : ''); e.innerHTML = esc(text) + (list && list.length ? '<ul>' + list.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : ''); };
+
+  /* 1 */
+  const readInfo = () => {
+    const t = $('m-info').value; rider = null; $('m-info-view').hidden = true;
+    if (!t.trim()) { show('m-info-msg', ''); return check(); }
+    const r = Q.parseInfo(t);
+    if (!r) { show('m-info-msg', '정보 제출 문구가 아닙니다. 첫 줄부터 전체를 붙여 넣어 주세요.', true); return check(); }
+    const bad = REQ.filter(([k]) => !r[k]).map(([, l]) => l + ' 없음');
+    const b = Q.birthDate(r.birth);
+    if (r.birth && !b) bad.push('생년월일 형식 확인 필요');
+    if (b && Q.age(b, new Date()) < 19) bad.push('만 19세 미만은 온라인으로 체결할 수 없습니다. 별지 2 법정대리인 동의서로 진행해 주세요.');
+    if (r.mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.mail)) bad.push('이메일 형식 확인 필요');
+    if (!r.date) bad.push('제출일 없음');
+    ['[동의] 별지 1 개인정보 수집·이용', '[확인] 만 19세 이상 본인'].forEach(x => { if (!t.includes(x)) bad.push(x + ' 표시 없음'); });
+    $('m-info-view').innerHTML = [...Q.RIDER, ['date', '제출일']].map(([k, l]) => `<dt>${l}</dt><dd>${esc(r[k] || '-')}</dd>`).join('');
+    $('m-info-view').hidden = false;
+    if (bad.length) show('m-info-msg', '확인이 필요합니다.', true, bad); else { rider = r; show('m-info-msg', `${r.name} 님의 정보를 읽었습니다.`); }
+    check();
+  };
+
+  /* 2 */
+  const newId = () => { const n = new Date(), a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return 'QR27-' + Q.ymd(n).slice(5).replace('-', '') + '-' + [...crypto.getRandomValues(new Uint8Array(4))].map(x => a[x % a.length]).join(''); };
+  const guide = c => [
+    '안녕하세요, QUOC 코리아입니다.',
+    '보내 주신 정보를 확인하고 2027 QUOC Rider 최종 조건을 정리했습니다.',
+    '',
+    `확인 번호: ${c.id}`,
+    Q.condText(c),
+    '',
+    '아래 링크에서 계약서와 최종 조건을 확인하고 동의하신 뒤, 만들어진 동의 문구를 이 대화창으로 보내 주세요.',
+    Q.link(c),
+    '',
+    '동의 문구를 받으면 같은 내용으로 승낙 메일과 계약서 PDF를 보내 드리며, 그때 계약이 성립합니다. 다른 부분이 있으면 동의하기 전에 편하게 말씀해 주세요.'
+  ].join('\n');
+  const setSent = c => { sent = c; $('m-send').hidden = !c; if (c) { $('m-guide').value = guide(c); $('m-open').href = '../#c=' + Q.encode(c); } check(); };
+  $('m-make').onclick = () => {
+    const miss = [];
+    if (!rider) miss.push('1번 라이더 정보');
+    const c = { v: Q.EDITION, i: rider ? rider.date : '' };
+    COND.forEach(k => { c[k] = Q.one($('m-' + k).value); if (!c[k]) miss.push(LABEL[k]); });
+    c.size = c.size.replace(/^EU\s*/i, ''); c.qty = c.qty.replace(/족$/, '').trim();
+    if (c.qty && !/^[1-9]\d*$/.test(c.qty)) miss.push('수량은 숫자로');
+    c.terms = Q.termList($('m-terms').value);
+    if (miss.length) { setSent(null); return show('m-cond-msg', '먼저 채워 주세요.', true, miss); }
+    c.id = newId(); setSent(c);
+    show('m-cond-msg', `확인 번호 ${c.id}로 만들었습니다. 이후 조건을 고치면 다시 만들어 새 링크를 보내야 합니다.`);
+  };
+  $('m-cond').addEventListener('input', () => { if (sent) { setSent(null); show('m-cond-msg', '조건이 바뀌었습니다. 안내를 다시 만들어 라이더의 동의를 새로 받아야 합니다.', true); } });
+  $('m-load').addEventListener('input', () => {
+    const t = $('m-load').value; if (!t.trim()) return;
+    const c = Q.fromLink(t);
+    if (!c) { $('m-load-msg').textContent = '확인 링크를 찾지 못했습니다. 링크가 끝까지 들어 있는지 확인해 주세요.'; return; }
+    if (c.v !== Q.EDITION) { setSent(null); $('m-load-msg').textContent = `이전 판(${c.v}) 계약서로 보낸 조건입니다. 지금 판으로 다시 만들어 새로 동의를 받아 주세요.`; return; }
+    COND.forEach(k => { $('m-' + k).value = c[k]; }); $('m-terms').value = c.terms.join('\n');
+    setSent(c); $('m-load-msg').textContent = `확인 번호 ${c.id}의 최종 조건을 불러왔습니다.`; show('m-cond-msg', '');
+  });
+
+  /* 3 */
+  function check() {
+    agreed = null; $('m-accept').hidden = true;
+    const t = $('m-final').value;
+    if (!t.trim()) return show('m-final-msg', '');
+    const miss = []; if (!rider) miss.push('1번 라이더 정보'); if (!sent) miss.push('2번 최종 조건 (보낸 안내 문구를 불러오면 됩니다)');
+    if (miss.length) return show('m-final-msg', '대조하려면 먼저 필요합니다.', true, miss);
+    const r = Q.checkFinal(t, sent, rider.name);
+    if (sent.i !== rider.date) r.bad.push('1번 정보의 제출일이 최종 조건을 만들 때와 다릅니다.');
+    if (r.bad.length) return show('m-final-msg', '아직 승낙하면 안 됩니다.', true, r.bad);
+    agreed = r; show('m-final-msg', `보낸 최종 조건과 같습니다. ${r.name} 님, ${r.date} 동의.`);
+    $('m-day').value = Q.ymd(new Date()); $('m-accept').hidden = false; mail();
+  }
+
+  /* 4 */
+  const day = () => { const [y, m, d] = $('m-day').value.split('-').map(Number); return y ? new Date(y, m - 1, d) : null; };
+  function mail() {
+    const d = day(), ok = !!d && $('m-day').value >= agreed.date;
+    $('m-pdf').disabled = !ok; document.querySelector('[data-copy="m-mail"]').disabled = !ok; $('m-mailto').hidden = !ok;
+    if (!ok) return show('m-pdf-msg', '발송일은 라이더가 동의한 날이거나 그 이후여야 합니다.', true);
+    show('m-pdf-msg', '');
+    const due = new Date(d); due.setDate(due.getDate() + 7);
+    $('m-to').value = rider.mail;
+    $('m-subject').value = `[QUOC 코리아] 2027 QUOC 스폰서십 계약 승낙 (${sent.id})`;
+    $('m-mail').value = [
+      `${rider.name} 님, 안녕하세요. QUOC 코리아입니다.`,
+      '',
+      `2027년을 QUOC Rider로 함께하게 되어 반갑습니다. ${agreed.date}에 보내 주신 최종 동의(확인 번호 ${sent.id})를 같은 내용으로 승낙합니다. 이 메일을 보낸 ${Q.dated(d)}에 계약이 성립하며, 이날이 계약 체결일입니다.`,
+      '',
+      `계약서: 2027 QUOC 스폰서십 계약서 (${Q.EDITION_KO})`,
+      '계약 기간: ' + (d.getFullYear() < 2027 ? '2027-01-01' : Q.ymd(d)) + ' ~ 2027-12-31',
+      Q.condText(sent),
+      '',
+      `${Q.ymd(due)}까지 SNS 프로필 소개란에 'QUOC Rider'와 @quoc_korea를 표시해 주세요. 라이드 행사는 연간 2회 이상 함께하며, 행사와 일정은 미리 상의드리겠습니다.`,
+      '',
+      '계약서 PDF를 첨부합니다. 이 메일과 함께 보관해 주시고, 내용이 다르거나 궁금한 점이 있으면 회신해 주세요.',
+      '',
+      '루비컴퍼니 · QUOC 코리아',
+      '대표 권오현 / 담당자 김현우',
+      'help@rubi.kr / 1551-5320'
+    ].join('\n');
+    $('m-mailto').href = 'mailto:' + encodeURIComponent(rider.mail) + '?subject=' + encodeURIComponent($('m-subject').value) + '&body=' + encodeURIComponent($('m-mail').value);
+  }
+  $('m-day').addEventListener('input', mail);
+
+  /* 계약서 본문은 /document/에서 그대로 가져와 조건만 채웁니다. 본문을 두 곳에 두지 않습니다 */
+  const paper = async () => {
+    const res = await fetch('../', { cache: 'no-store' }); if (!res.ok) throw new Error('fetch');
+    const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    if (!doc.querySelector('.facts').textContent.includes(Q.EDITION.replace(/-/g, '. '))) throw new Error('edition');
+    const terms = sent.terms.length ? '<ul>' + sent.terms.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '없음';
+    const slot = (n, h) => { const e = doc.querySelector(`[data-slot="${n}"]`); if (!e) throw new Error('slot'); e.innerHTML = h; };
+    slot('rider', REQ.map(([k, l]) => `${l}: ${esc(rider[k])}`).join('<br>'));
+    slot('product', Q.condRows(sent).map(([l, v]) => `${l}: ${esc(v)}`).join('<br>'));
+    slot('terms', terms);
+    const arts = [...doc.querySelectorAll('.contract .acc > details')].map(d => {
+      const no = d.querySelector('summary small').textContent; d.querySelector('summary small').remove();
+      return `<section class="art"><h3><small>${esc(no)}</small>${esc(d.querySelector('summary').textContent)}</h3>${d.querySelector('.body').innerHTML}</section>`;
+    });
+    const row = (l, v) => `<tr><th scope="row">${l}</th><td>${esc(v)}</td></tr>`;
+    $('paper').innerHTML = `<h1>2027 QUOC 스폰서십 계약서</h1><p class="psub">QUOC Rider 후원 프로그램 · ${Q.EDITION_KO}</p><p class="preamble">${doc.querySelector('.preamble').innerHTML}</p>${arts.join('')}`
+      + `<h2>전자적 체결 기록 (제15조)</h2><table><tbody>${row('확인 번호', sent.id)}${row('라이더 정보 제출일', rider.date)}${row('청약 (라이더 최종 동의)', agreed.date)}${row('승낙 (계약 체결일)', $('m-day').value)}${row('라이더 서명', agreed.name)}${row('후원사 서명', '루비컴퍼니 대표 권오현')}</tbody></table>`;
+  };
+  $('m-pdf').onclick = async () => {
+    try { await paper(); } catch (e) { return show('m-pdf-msg', e.message === 'edition' ? '계약서 페이지와 이 화면의 판이 다릅니다. 새로 고친 뒤 다시 시도해 주세요.' : '계약서 본문을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.', true); }
+    await document.fonts.ready;
+    const t = document.title; document.title = `2027 QUOC 스폰서십 계약서 ${rider.name} ${sent.id}`;
+    show('m-pdf-msg', '인쇄 창에서 대상을 "PDF로 저장"으로 고르고 저장한 뒤 메일에 첨부해 주세요.');
+    window.print(); document.title = t;
+  };
+
+  $('m-info').addEventListener('input', readInfo);
+  $('m-final').addEventListener('input', check);
+  document.querySelectorAll('[data-copy]').forEach(b => { const t = b.textContent; b.onclick = async () => { b.textContent = await Q.copy($(b.dataset.copy)) ? '복사했습니다' : '직접 복사해 주세요'; setTimeout(() => { b.textContent = t; }, 1800); }; });
+})();
+</script>
+</body>
+</html>

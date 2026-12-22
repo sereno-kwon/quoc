@@ -8,19 +8,20 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-JL1KFMCJLL', { content_group: 'sponsorship_contract' });
+  // 최종 조건 링크의 # 뒤 값이 통계에 남지 않도록 주소는 경로까지만 보냅니다
+  gtag('config', 'G-JL1KFMCJLL', { content_group: 'sponsorship_contract', page_location: location.origin + location.pathname });
   document.documentElement.classList.add('js');
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>2027 QUOC 스폰서십 계약서 | QUOC 코리아</title>
-<meta name="description" content="2027 QUOC 스폰서십 계약서(QUOC Rider 후원 프로그램) 전문과 온라인 체결 양식. 제14조 조건을 적은 계약 문구를 루비워크샵 카카오톡 채널로 보내고 루비컴퍼니의 승낙 메일을 받으면 계약이 성립합니다.">
+<meta name="description" content="2027 QUOC 스폰서십 계약서(QUOC Rider 후원 프로그램) 전문과 라이더 정보 제출 양식. 정보를 제출하면 루비컴퍼니가 최종 조건을 보내 드리고, 확인과 동의 후 승낙 메일을 받으면 계약이 성립합니다.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://quoc.rubiworkshop.com/document/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://quoc.rubiworkshop.com/document/">
 <meta property="og:title" content="2027 QUOC 스폰서십 계약서">
-<meta property="og:description" content="QUOC Rider 후원 계약서 전문을 읽고, 계약 문구를 루비워크샵 카카오톡 채널로 보내 주세요. 승낙 메일을 받으면 계약이 성립합니다.">
+<meta property="og:description" content="QUOC Rider 후원 계약서 전문을 읽고 라이더 정보를 제출해 주세요. 루비컴퍼니가 보낸 최종 조건에 동의하고 승낙 메일을 받으면 계약이 성립합니다.">
 <meta property="og:image" content="https://quoc.rubiworkshop.com/images/ambassador/og.jpg">
 <meta property="og:image:width" content="1300">
 <meta property="og:image:height" content="650">
@@ -29,7 +30,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2027 QUOC 스폰서십 계약서">
-<meta name="twitter:description" content="QUOC Rider 후원 계약서 전문을 읽고, 계약 문구를 루비워크샵 카카오톡 채널로 보내 주세요. 승낙 메일을 받으면 계약이 성립합니다.">
+<meta name="twitter:description" content="QUOC Rider 후원 계약서 전문을 읽고 라이더 정보를 제출해 주세요. 루비컴퍼니가 보낸 최종 조건에 동의하고 승낙 메일을 받으면 계약이 성립합니다.">
 <meta name="twitter:image" content="https://quoc.rubiworkshop.com/images/ambassador/og.jpg">
 <!-- 선정된 라이더에게만 링크로 보내는 페이지라 검색 노출은 막고 링크는 따라가게 둡니다 (요헤미티 가이던스와 같은 방식) -->
 <meta name="robots" content="noindex,follow">
@@ -47,7 +48,7 @@
       "@id": "https://quoc.rubiworkshop.com/document/#webpage",
       "url": "https://quoc.rubiworkshop.com/document/",
       "name": "2027 QUOC 스폰서십 계약서",
-      "description": "2027 QUOC 스폰서십 계약서 전문(2026년 12월 21일 온라인 판)과 온라인 체결 양식",
+      "description": "2027 QUOC 스폰서십 계약서 전문(2026년 12월 22일 온라인 판)과 라이더 정보 제출 양식",
       "inLanguage": "ko-KR",
       "isPartOf": { "@id": "https://quoc.rubiworkshop.com/#website" },
       "about": { "@id": "https://quoc.rubiworkshop.com/#organization" },
@@ -286,6 +287,14 @@ footer{background:var(--surface);padding-block:64px 40px;font-size:14px;line-hei
 .by-note{font-size:12px;line-height:18px;color:var(--muted);margin-top:12px}
 input[readonly]{color:var(--fg);border-bottom-style:dashed;cursor:default}
 .fm-state.bad{color:var(--fg);outline:1px solid var(--fg)}
+/* 최종 조건 확인 (루비가 보낸 링크로 열었을 때) */
+[hidden]{display:none!important}
+.final dl{display:grid;grid-template-columns:8em 1fr;border-top:1px solid var(--fg)}
+.final dt,.final dd{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:24px}
+.final dt{color:var(--muted)}
+.final dd ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.final .by-note{margin-top:14px}
+@media (max-width:480px){.final dl{grid-template-columns:6.5em 1fr}}
 /* 동의 양식 */
 .agree-wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,5vw,80px);padding-top:32px;border-top:1px solid var(--fg)}
 .fm-h{font-size:15px;line-height:22px;margin:0 0 18px;font-weight:400}
@@ -337,11 +346,11 @@ input[readonly]{color:var(--fg);border-bottom-style:dashed;cursor:default}
     <ul class="menu" id="menu">
       <li><a href="#overview">Overview</a></li>
       <li><a href="#terms">Contract</a></li>
-      <li><a href="#agree">Agree</a></li>
+      <li><a href="#agree" data-nav>Rider Info</a></li>
     </ul>
     <div class="tools">
       <a class="home" href="../ambassador/">QUOC Rider</a>
-      <a class="shop" href="#agree">체결하기</a>
+      <a class="shop" href="#agree" data-cta>정보 제출</a>
       <button class="icon-btn burger" id="burger" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="drawer"><svg class="ico-menu"><use href="#i-menu"/></svg><svg class="ico-close"><use href="#i-close"/></svg></button>
     </div>
   </div>
@@ -351,7 +360,7 @@ input[readonly]{color:var(--fg);border-bottom-style:dashed;cursor:default}
   <ul class="dlist">
     <li><a href="#overview">Overview<small>01</small></a></li>
     <li><a href="#terms">Contract<small>02</small></a></li>
-    <li><a href="#agree">Agree<small>03</small></a></li>
+    <li><a href="#agree"><span data-nav>Rider Info</span><small>03</small></a></li>
     <li><a href="../ambassador/">QUOC Rider<small>2027</small></a></li>
     <li><a href="../">QUOC Korea<small>Home</small></a></li>
   </ul>
@@ -363,26 +372,28 @@ input[readonly]{color:var(--fg);border-bottom-style:dashed;cursor:default}
   <div class="container">
     <p class="kicker">QUOC Sponsored Rider Agreement · 2027 Season</p>
     <h1>2027 QUOC 스폰서십 계약서</h1>
-    <p class="sub">QUOC Rider 후원 프로그램 · 온라인 체결</p>
-    <p class="desc">루비컴퍼니와 QUOC Rider가 맺는 계약서 원문 전체입니다. 끝까지 읽고 제14조 개별 조건을 확인한 뒤 동의하면 계약 문구가 만들어집니다. 그 문구를 본인 카카오톡 계정에서 루비워크샵 카카오톡 채널로 보내 주세요. 루비컴퍼니가 승낙 메일과 계약서 PDF를 보내면 계약이 성립합니다(제15조). 종이 계약서는 따로 쓰지 않습니다.</p>
+    <p class="sub">QUOC Rider 후원 프로그램</p>
+    <p class="desc" data-desc>루비컴퍼니와 QUOC Rider가 맺는 계약서 원문 전체입니다. 먼저 계약서를 읽고 라이더 정보를 보내 주세요. 정보 제출은 계약 신청이 아닙니다. 담당자가 지급 제품과 따로 합의한 조건을 더해 최종 조건을 보내 드리면, 확인하고 동의하신 뒤 같은 내용의 승낙 메일과 계약서 PDF를 받으실 때 계약이 성립합니다(제15조).</p>
     <div class="btns">
       <a class="btn solid" href="#terms">계약서 읽기</a>
-      <a class="btn ghost" href="#agree">동의하고 체결하기</a>
+      <a class="btn ghost" href="#agree" data-cta-long>라이더 정보 제출하기</a>
     </div>
     <div class="summary">
       <p class="kicker">핵심 조건 한눈에 보기</p>
       <dl>
         <div><dt>후원 제품</dt><dd>QUOC 슈즈 지급(제14조 기재). 지급 즉시 라이더 소유, 정상 사용 중 하자는 후원사가 교환·수리</dd></div>
         <div><dt>라이더 혜택</dt><dd>QUOC 슈즈 연 2족까지 40% 할인, 루비워크샵 제품 10% 할인(일부 품목 제외)</dd></div>
-        <div><dt>프로필 표시</dt><dd>체결 후 7일 이내 SNS 프로필에 'QUOC Rider'와 QUOC 코리아 계정 태그 표시, 계약 기간 동안 유지</dd></div>
-        <div><dt>연간 활동</dt><dd>사용 경험 게시물 최소 1회, 상·하반기 제품 피드백 각 1회, 행사는 연 1~2회 합의 시 참여</dd></div>
+        <div><dt>프로필 표시</dt><dd>체결 후 7일 이내 SNS 프로필에 'QUOC Rider'와 @quoc_korea 표시, 계약 기간 동안 유지</dd></div>
+        <div><dt>연간 활동</dt><dd>사용 경험 게시물 최소 1회, 상·하반기 제품 피드백 각 1회</dd></div>
+        <div><dt>라이드 행사</dt><dd>연간 2회 이상 참여 필수. 참여할 행사와 일정은 사전에 협의</dd></div>
+        <div><dt>후원 표시</dt><dd>제품 추천, 사용 후기 등 표시가 필요한 콘텐츠에만. 일상 라이딩과 일반 게시물에는 일괄 요구하지 않음</dd></div>
       </dl>
       <p class="fine">이 요약은 이해를 돕기 위한 것이며, 해석이 다를 경우 아래 본문 조항이 우선합니다.</p>
     </div>
     <ul class="facts">
-      <li><span>계약서 판</span><b>2026. 12. 21 온라인 판</b></li>
+      <li><span>계약서 판</span><b>2026. 12. 22 온라인 판</b></li>
       <li><span>계약 기간</span><b>2027. 1. 1 ~ 12. 31</b></li>
-      <li><span>청약</span><b>본인 계정에서 루비워크샵 카카오톡</b></li>
+      <li><span>청약</span><b>라이더가 최종 조건에 동의할 때</b></li>
       <li><span>계약 성립</span><b>후원사 승낙 메일 발송 시</b></li>
     </ul>
   </div>
@@ -396,11 +407,12 @@ input[readonly]{color:var(--fg);border-bottom-style:dashed;cursor:default}
       <p class="lead">제15조에 정한 방식입니다. 주고받은 카카오톡 메시지와 메일, 계약서 PDF는 서면 계약서를 갈음하는 전자문서로 양쪽이 각자 보관합니다.</p>
     </div>
     <ol class="flow reveal">
-      <li><span>01</span>개별 조건 협의<em>담당자와 지급 제품, 주요 활동, 게시 기한 등 제14조 조건을 정합니다. 정해진 조건이 채워진 링크를 받습니다.</em></li>
-      <li><span>02</span>계약서 확인<em>02 Contract에서 제1조부터 제15조, 별지 1과 별지 3까지 읽어 주세요.</em></li>
-      <li><span>03</span>청약<em>03 Agree에 라이더 정보를 적고 동의한 뒤, 만들어진 계약 문구를 본인 카카오톡 계정에서 루비워크샵 카카오톡 채널로 보냅니다.</em></li>
-      <li><span>04</span>승낙과 성립<em>후원사가 적어 주신 이메일로 승낙 메일과 계약서 PDF를 보냅니다. 이 메일을 보낸 날이 계약 체결일입니다.</em></li>
-      <li><span>05</span>QUOC Rider 시작<em>체결일로부터 7일 안에 SNS 프로필에 'QUOC Rider'와 QUOC 코리아 계정 태그를 표시합니다.</em></li>
+      <li><span>01</span>계약서 확인<em>02 Contract에서 제1조부터 제15조, 별지 1과 별지 3까지 읽어 주세요.</em></li>
+      <li><span>02</span>라이더 정보 제출<em>03 Rider Info에 본인 정보를 적고, 만들어진 문구를 루비워크샵 카카오톡 채널로 보냅니다. 이 단계는 청약이 아닙니다.</em></li>
+      <li><span>03</span>최종 조건 안내<em>담당자가 지급 제품과 라이더별로 따로 합의한 조건을 더해 최종 조건 확인 링크를 보내 드립니다.</em></li>
+      <li><span>04</span>확인과 동의<em>링크에서 최종 조건을 확인하고 동의한 뒤, 동의 문구를 본인 카카오톡 계정에서 보냅니다. 이때 청약이 됩니다.</em></li>
+      <li><span>05</span>승낙과 성립<em>후원사가 같은 내용으로 승낙 메일과 계약서 PDF를 보냅니다. 이 메일을 보낸 날이 계약 체결일입니다.</em></li>
+      <li><span>06</span>QUOC Rider 시작<em>체결일로부터 7일 안에 SNS 프로필에 'QUOC Rider'와 @quoc_korea를 표시합니다.</em></li>
     </ol>
   </div>
 </section>
@@ -408,7 +420,7 @@ input[readonly]{color:var(--fg);border-bottom-style:dashed;cursor:default}
 <section class="sec" id="terms" data-sec>
   <div class="container">
     <div class="sec-head reveal">
-      <div><p class="kicker">02 · Contract</p><h2>2027 QUOC 스폰서십 계약서</h2><p class="lead">2026년 12월 21일 온라인 판 · 전문</p></div>
+      <div><p class="kicker">02 · Contract</p><h2>2027 QUOC 스폰서십 계약서</h2><p class="lead">2026년 12월 22일 온라인 판 · 전문</p></div>
       <div class="btns"><button type="button" class="btn ghost" data-print>계약서 PDF로 저장</button></div>
     </div>
     <div class="contract reveal">
@@ -429,16 +441,17 @@ input[readonly]{color:var(--fg);border-bottom-style:dashed;cursor:default}
           <li>후원사는 라이더와 협의해 주요 활동을 공식 채널에 소개한다. 후원사가 요청한 행사에 드는 교통비 등은 사전에 항목과 한도를 정하고 후원사가 직접 부담하거나 증빙을 받아 정산한다. 별도 촬영·제작은 업무 범위와 제작비, 지급일을 서면으로 합의한 뒤 진행하며, 후원사가 라이더에게 대가를 지급하는 경우 관련 세법에 따라 원천징수한 후 지급한다.</li>
         </ol></div></details>
         <details open><summary><small>제3조</small>라이더의 활동</summary><div class="body"><ol>
-          <li>라이더는 QUOC 슈즈를 주된 사이클링 슈즈로 사용하며, 일상 라이딩, 훈련, 대회 및 제14조의 주요 활동에서 착용하는 것을 원칙으로 한다. 건강·안전, 제품 이상, 경기 규정 또는 특수한 주행 환경 등 합리적인 사유가 있으면 예외로 한다.</li>
-          <li><strong>라이더는 계약 기간 동안 주로 활동하는 SNS 계정의 프로필 소개란에 'QUOC Rider' 문구와 QUOC 코리아 공식 계정 태그를 표시한다.</strong> 표시는 계약 체결일로부터 7일 이내에 하고 계약 기간 동안 유지하며, 구체적인 방법은 별지 3 QUOC Rider 가이드를 따른다.</li>
-          <li>일반 게시물의 계정 태그와 브랜드 소식 공유는 라이더의 자율에 맡긴다.</li>
+          <li>라이더는 QUOC 슈즈를 주된 사이클링 슈즈로 사용하며, 일상 라이딩, 훈련, 대회 및 라이드 행사에서 착용하는 것을 원칙으로 한다. 건강·안전, 제품 이상, 경기 규정 또는 특수한 주행 환경 등 합리적인 사유가 있으면 예외로 한다.</li>
+          <li><strong>라이더는 계약 기간 동안 주로 활동하는 SNS 계정의 프로필 소개란에 'QUOC Rider' 문구와 QUOC 코리아 공식 계정(@quoc_korea) 태그를 표시한다.</strong> 표시는 계약 체결일로부터 7일 이내에 하고 계약 기간 동안 유지하며, 구체적인 방법은 별지 3 QUOC Rider 가이드를 따른다.</li>
+          <li>일반 게시물의 계정 태그와 해시태그, 브랜드 소식 공유는 권장 사항이며 의무로 하지 않는다.</li>
           <li>라이더는 상반기는 6월 30일까지, 하반기는 12월 15일까지 주요 활동 일정과 착화감, 내구성, 개선점 등을 후원사에 전달한다. 계약 기간에 포함되지 않는 반기에는 이 의무가 없다.</li>
-          <li>라이더는 계약 기간 중 최소 1회 대회, 투어 또는 일상 라이딩에서의 제품 사용 경험을 사진과 글 또는 영상으로 게시한다. 형식과 시기는 제14조에 정하며, 게시한 콘텐츠는 계약 기간 동안 삭제하거나 비공개로 전환하지 않는다.</li>
-          <li>행사나 그룹 라이딩은 연 1~2회 범위에서 양측이 일정과 참여 여부에 합의한 경우에만 진행한다.</li>
+          <li>라이더는 계약 기간 중 최소 1회 대회, 투어 또는 일상 라이딩에서의 제품 사용 경험을 사진과 글 또는 영상으로 게시한다. 형식과 시기는 라이더가 정하되 제14조에 따로 합의한 조건이 있으면 그에 따르며, 게시한 콘텐츠는 계약 기간 동안 삭제하거나 비공개로 전환하지 않는다.</li>
+          <li><strong>라이더는 QUOC 라이드 서울, 그룹 라이딩 등 후원사가 주최하거나 함께하는 라이드 행사에 연간 2회 이상 참여한다.</strong> 참여할 행사와 일정은 양측이 사전에 협의해 정한다.</li>
         </ol></div></details>
         <details open><summary><small>제4조</small>후원 표시 및 표현의 자유</summary><div class="body"><ol>
-          <li>라이더는 자신의 경험과 의견을 자유롭게 표현한다. 후원사는 긍정적인 평가나 특정 성적을 요구하지 않는다.</li>
-          <li>후원 제품이나 후원사에 관한 추천·보증 콘텐츠에는 관련 법령과 공정거래위원회 「추천·보증 등에 관한 표시·광고 심사지침」에 따라 후원 관계를 게시물의 제목 또는 첫 부분에 명확히 표시한다. 구체적인 방법은 별지 3을 따른다.</li>
+          <li>라이더는 자신의 경험과 의견을 자유롭게 표현한다. 게시물의 사진 구성과 문구, 말투는 라이더가 정하며, 후원사는 긍정적인 평가나 특정 성적을 요구하지 않는다.</li>
+          <li>후원사는 일상 라이딩이나 일반 게시물에 후원 문구를 일괄 요구하지 않는다.</li>
+          <li><strong>지급품이나 후원사를 추천하는 콘텐츠, 제3조 제5항의 사용 경험 게시물 등 관련 법령과 공정거래위원회 「추천·보증 등에 관한 표시·광고 심사지침」에 따라 표시가 필요한 콘텐츠에는</strong> 후원 관계를 게시물의 제목 또는 첫 부분에 명확히 표시한다. 구체적인 기준과 방법은 별지 3을 따른다.</li>
         </ol></div></details>
         <details open><summary><small>제5조</small>콘텐츠 및 초상 사용</summary><div class="body"><ol>
           <li>라이더가 제작한 콘텐츠의 저작권은 라이더에게 있다. 후원사는 라이더가 승인한 콘텐츠 및 그 안의 성명·초상을 루비컴퍼니와 QUOC 코리아의 공식 웹사이트 및 SNS(이하 "공식 채널")에 출처를 밝혀 비독점적으로 게시할 수 있다.</li>
@@ -482,20 +495,22 @@ input[readonly]{color:var(--fg);border-bottom-style:dashed;cursor:default}
           <li>별지 1부터 별지 3까지는 이 계약의 일부를 이룬다. 양측은 제14조의 조건을 확인하고, 제15조에 따라 주고받은 전자문서를 각각 보관한다.</li>
         </ol></div></details>
         <details open><summary><small>제14조</small>개별 후원 조건</summary><div class="body">
-          <p>라이더별로 정하는 조건으로, 03 Agree의 양식에 기재하고 계약 문구에 그대로 담는다. 해당 사항이 없으면 '없음'으로 적는다.</p>
+          <p>라이더 정보는 라이더가 제출하고, 지급 제품과 개별 합의 조건은 후원사가 기재해 제15조의 최종 조건으로 확정한다. 모든 라이더에게 공통인 활동은 제3조에 따르며 여기에 다시 적지 않는다.</p>
           <dl class="pi">
             <dt>후원사</dt><dd>루비컴퍼니 · 대표 권오현 · 사업자등록번호 685-05-00242 · QUOC 코리아 계정 @quoc_korea</dd>
             <dt>사업장 주소</dt><dd>서울특별시 서초구 신반포로 320, 1층 (반포동, 루비빌딩)</dd>
             <dt>담당자</dt><dd>김현우 · help@rubi.kr · 1551-5320</dd>
-            <dt>라이더</dt><dd>성명, 생년월일, 연락처, 이메일, 제품 수령 주소, 프로필 표시 계정, 기존 후원·팀 소속</dd>
-            <dt>지급 제품</dt><dd>모델, 컬러, 사이즈, 수량, 지급일</dd>
-            <dt>활동 조건</dt><dd>주요 활동 및 목표, 연간 게시물 형식·채널, 게시 기한, 추가 지원·비용(항목, 한도, 정산 기한)</dd>
+            <dt>라이더</dt><dd data-slot="rider">성명, 생년월일, 연락처, 이메일, 제품 수령 주소, 프로필 표시 계정, 기존 후원·팀 소속</dd>
+            <dt>지급 제품</dt><dd data-slot="product">모델, 컬러, 사이즈, 수량, 지급일</dd>
+            <dt>개별 합의 조건</dt><dd data-slot="terms">라이더별로 따로 합의한 조건만 기재. 없으면 '없음'</dd>
           </dl>
         </div></details>
         <details open><summary><small>제15조</small>전자적 체결 및 보관</summary><div class="body"><ol>
-          <li>라이더가 이 계약서 전문을 확인하고 제14조 조건을 기재한 계약 문구를 본인의 카카오톡 계정에서 후원사의 루비워크샵 카카오톡 채널(pf.kakao.com/_qxgqDxd)로 보내거나 본인 이메일에서 help@rubi.kr로 보내면, 이를 계약의 청약으로 본다.</li>
-          <li>후원사가 제14조에 기재된 라이더의 이메일로 승낙 메일과 이 계약서 PDF를 발송한 때에 계약이 성립하며, 그 발송일을 계약 체결일로 한다. 승낙 메일에 청약과 다른 조건이 있으면 새로운 청약으로 보고, 라이더가 회신으로 동의한 때에 계약이 성립한다.</li>
-          <li>제1항의 계약 문구에 적은 라이더의 성명은 라이더의 서명으로, 제2항의 승낙 메일은 후원사의 서명으로 본다. 이 전자문서들은 서면 계약서를 갈음하며 양측이 각각 보관한다.</li>
+          <li>라이더가 온라인 양식으로 보내는 라이더 정보는 개별 조건을 정하기 위한 자료이며, 계약의 청약으로 보지 않는다.</li>
+          <li>후원사는 제출된 정보를 확인한 뒤 제14조의 지급 제품과 개별 합의 조건을 기재한 최종 조건을 라이더에게 보낸다. 최종 조건의 안내는 청약이 아니며, 조건이 바뀌면 후원사가 새로운 최종 조건을 다시 보낸다.</li>
+          <li>라이더가 이 계약서 전문과 최종 조건을 확인하고 동의 문구를 본인의 카카오톡 계정에서 후원사의 루비워크샵 카카오톡 채널(pf.kakao.com/_qxgqDxd)로 보내거나 본인 이메일에서 help@rubi.kr로 보내면, 이를 계약의 청약으로 본다.</li>
+          <li>후원사가 라이더가 제출한 이메일로 <strong>제3항의 청약과 같은 내용의</strong> 승낙 메일과 이 계약서 PDF를 발송한 때에 계약이 성립하며, 그 발송일을 계약 체결일로 한다. 승낙 메일이나 계약서 PDF에 청약과 다른 조건이 있으면 새로운 청약으로 보고, 라이더가 회신으로 동의한 때에 계약이 성립한다.</li>
+          <li>제3항의 동의 문구에 적은 라이더의 성명은 라이더의 서명으로, 제4항의 승낙 메일은 후원사의 서명으로 본다. 이 전자문서들은 서면 계약서를 갈음하며 양측이 각각 보관한다.</li>
           <li>후원사는 필요한 경우 라이더에게 본인 확인을 요청할 수 있다. 만 19세 미만인 라이더는 이 방식으로 청약할 수 없으며, 제13조 제3항에 따라 별지 2를 첨부해 계약한다.</li>
         </ol></div></details>
         <details><summary><small>별지 1</small>개인정보 수집·이용 동의서</summary><div class="body">
@@ -503,22 +518,22 @@ input[readonly]{color:var(--fg);border-bottom-style:dashed;cursor:default}
           <dl class="pi">
             <dt>수집·이용 목적</dt><dd>계약 체결과 이행, 후원 제품 지급과 배송, 할인 구매 대상 확인, 공식 채널의 라이더 소개, 후원 관련 연락</dd>
             <dt>수집 항목</dt><dd>성명, 생년월일, 연락처, 이메일, 제품 수령 주소, SNS 계정, 신발 사이즈</dd>
-            <dt>보유·이용 기간</dt><dd>계약 종료 후 1년까지 보관한 뒤 파기합니다. 관련 법령에 따라 보존이 필요한 정보는 해당 기간 동안 보관합니다.</dd>
+            <dt>보유·이용 기간</dt><dd>계약 종료 후 1년까지 보관한 뒤 파기합니다. 계약을 맺지 않으면 지체 없이 파기합니다. 관련 법령에 따라 보존이 필요한 정보는 해당 기간 동안 보관합니다.</dd>
             <dt>처리 위탁</dt><dd>제품 배송을 위해 택배사에 성명, 연락처, 주소를 위탁합니다.</dd>
             <dt>거부할 권리</dt><dd>동의를 거부할 수 있습니다. 다만 위 항목은 계약 이행에 꼭 필요한 정보이므로, 동의하지 않으면 계약 체결이 어렵습니다.</dd>
             <dt>성명·초상</dt><dd>콘텐츠에 포함된 성명·초상의 사용은 계약서 제5조에 따릅니다.</dd>
           </dl>
         </div></details>
         <details><summary><small>별지 2</small>법정대리인 동의서</summary><div class="body">
-          <p>라이더가 만 19세 미만인 경우에만 작성합니다. 온라인으로는 체결할 수 없으며, 담당자에게 연락하시면 법정대리인 동의서를 포함한 계약서를 따로 보내 드립니다(제15조 제4항).</p>
+          <p>라이더가 만 19세 미만인 경우에만 작성합니다. 온라인으로는 체결할 수 없으며, 담당자에게 연락하시면 법정대리인 동의서를 포함한 계약서를 따로 보내 드립니다(제15조 제6항).</p>
         </div></details>
         <details><summary><small>별지 3</small>QUOC Rider 가이드</summary><div class="body">
           <p>QUOC Rider로 활동하며 지켜 주실 표시 방법과 연간 일정입니다. 계약서 제3조와 제4조를 쉽게 풀어 쓴 것으로, 내용이 다를 경우 계약서 본문이 우선합니다.</p>
           <div class="guide">
-            <section><h4><small>01 · 필수</small>프로필 표시</h4><p class="ex"><span>프로필 소개란 예시</span>QUOC Rider · @quoc_korea</p><ul><li>계약 체결 후 7일 이내에 주로 활동하는 SNS 계정의 프로필 소개란에 표시하고, 계약 기간 동안 유지합니다.</li><li>소개란 첫 줄처럼 프로필을 열었을 때 바로 보이는 위치에 넣어 주세요.</li><li>표기는 'QUOC Rider'로 통일합니다. 계약이 끝나면 표시를 내려도 됩니다.</li></ul></section>
-            <section><h4><small>02 · 필수</small>후원 표시</h4><p class="ex"><span>게시물 첫 줄 예시</span>[광고] QUOC 코리아로부터 슈즈를 제공받아 작성한 글입니다.</p><ul><li>지급받은 제품을 소개하거나 추천하는 게시물은 제목 또는 본문 첫 부분에 표시 문구를 넣습니다.</li><li>'더보기'를 눌러야 보이는 위치, 댓글, 긴 해시태그 목록 사이에 넣으면 표시로 인정되지 않을 수 있습니다.</li><li>영상은 시작 부분에 자막이나 음성으로 알리고, 설명란 첫 줄에도 같은 문구를 넣어 주세요.</li><li>'혜택을 받을 수 있음'처럼 광고가 아닐 수도 있다는 뜻의 애매한 표현은 피합니다.</li></ul></section>
-            <section><h4><small>03 · 권장</small>해시태그</h4><ul><li>QUOC 코리아 공식 계정을 태그하면 공식 채널에서 리포스트하거나 소개하기 쉬워집니다.</li><li>권장 해시태그는 #QUOC #QUOCKorea #QUOCRider 입니다.</li><li>일반 게시물의 태그와 브랜드 소식 공유는 자유롭게 정하시면 됩니다.</li></ul></section>
-            <section><h4><small>04</small>연간 일정</h4><ul><li>상반기 피드백은 6월 30일까지, 하반기 피드백은 12월 15일까지 담당자에게 전달합니다. 활동 일정, 착화감, 내구성, 개선점이면 충분합니다.</li><li>제품 사용 경험 게시물은 최소 1회, 제14조에 정한 기한까지 올리고, 계약 기간 동안 유지합니다.</li><li>QUOC 라이드 서울 같은 행사와 그룹 라이딩은 연 1~2회, 일정이 맞을 때만 함께합니다.</li></ul></section>
+            <section><h4><small>01 · 필수</small>프로필 표시</h4><p class="ex"><span>프로필 소개란 예시</span>QUOC Rider · @quoc_korea</p><ul><li>계약 체결 후 7일 이내에 주로 활동하는 SNS 계정의 프로필 소개란에 표시하고, 계약 기간 동안 유지합니다.</li><li>소개란 첫 줄처럼 프로필을 열었을 때 바로 보이는 위치에 넣어 주세요.</li><li>표기는 'QUOC Rider'로 통일합니다. 계약이 끝나면 표시를 내려도 됩니다.</li><li>프로필 표시는 아래 02의 게시물 후원 표시를 대신하지 않습니다.</li></ul></section>
+            <section><h4><small>02 · 필요한 콘텐츠만</small>후원 표시</h4><p class="ex"><span>게시물 첫 줄 예시</span>[광고] QUOC 코리아로부터 슈즈를 제공받았습니다.</p><ul><li>일상 라이딩이나 일반 게시물에는 후원 문구를 일괄 요구하지 않습니다.</li><li>지급받은 제품을 추천하거나, 계약에 따라 사용 후기를 올리는 게시물에는 제목 또는 본문 첫 부분에 후원 관계를 밝힙니다.</li><li>제품이나 브랜드를 의도적으로 드러내거나 구매 링크를 넣으면 일상 게시물도 표시 대상이 될 수 있습니다. 판단이 어려우면 담당자에게 물어봐 주세요.</li><li>후원 관계가 분명하면 됩니다. 사진 구성과 나머지 문구, 말투는 평소 피드 그대로 정하시면 됩니다.</li><li>'더보기'를 눌러야 보이는 위치, 댓글, 긴 해시태그 목록 사이에 넣거나 'Sponsored', '혜택을 받을 수 있음'처럼 뜻이 분명하지 않은 표현을 쓰면 표시로 인정되지 않을 수 있습니다.</li><li>영상은 시작 부분에 자막이나 음성으로 알리고, 설명란 첫 줄에도 같은 내용을 넣어 주세요.</li></ul></section>
+            <section><h4><small>03 · 권장</small>태그와 해시태그</h4><ul><li>일반 게시물의 @quoc_korea 태그와 해시태그는 권장이며 의무가 아닙니다.</li><li>공식 계정을 태그하면 공식 채널에서 리포스트하거나 소개하기 쉬워집니다.</li><li>권장 해시태그는 #QUOC #QUOCKorea #QUOCRider 입니다.</li></ul></section>
+            <section><h4><small>04</small>연간 일정</h4><ul><li>상반기 피드백은 6월 30일까지, 하반기 피드백은 12월 15일까지 담당자에게 전달합니다. 활동 일정, 착화감, 내구성, 개선점이면 충분합니다.</li><li>제품 사용 경험 게시물은 계약 기간 안에 최소 1회 올리고, 계약 기간 동안 유지합니다. 형식과 시기는 자유롭게 정하되, 따로 합의한 조건이 있으면 그에 따릅니다.</li><li>QUOC 라이드 서울, 그룹 라이딩 등 라이드 행사에 연간 2회 이상 참여합니다. 참여할 행사와 일정은 담당자와 미리 협의해 정합니다.</li></ul></section>
           </div>
           <p>제품 이상, 사이즈 교환, 할인 구매, 행사 일정은 담당자 김현우에게 문의해 주세요.</p>
         </div></details>
@@ -529,19 +544,19 @@ input[readonly]{color:var(--fg);border-bottom-style:dashed;cursor:default}
 
 <section class="strip" aria-label="체결 안내">
   <div class="container">
-    <div><p class="eyebrow">Ride with QUOC</p><h3>계약서를 끝까지 읽으셨다면,<br>계약 문구를 만들어 보내 주세요.</h3></div>
-    <div class="btns"><a class="btn solid" href="#agree">동의하고 체결하기 →</a></div>
+    <div><p class="eyebrow">Ride with QUOC</p><h3><span data-strip>계약서를 끝까지 읽으셨다면,<br>라이더 정보를 보내 주세요.</span></h3></div>
+    <div class="btns"><a class="btn solid" href="#agree" data-cta-long>라이더 정보 제출하기</a></div>
   </div>
 </section>
 
 <section class="sec" id="agree" data-sec>
   <div class="container">
     <div class="sec-head reveal">
-      <div><p class="kicker">03 · Agree</p><h2>제14조 기재와 체결</h2><p class="lead">담당자에게 받은 링크로 열면 지급 제품과 활동 조건이 미리 채워져 있습니다. 라이더 정보를 적고 동의하면 오른쪽에 계약 문구가 만들어집니다.</p></div>
+      <div><p class="kicker" data-k>03 · Rider Info</p><h2 data-h>라이더 정보 제출</h2><p class="lead" data-l>본인 정보만 적어 주세요. 지급 제품과 따로 합의한 조건은 담당자가 정리해 최종 조건으로 보내 드립니다. 이 제출은 계약의 청약이 아닙니다.</p></div>
     </div>
-    <form class="agree-wrap" id="agreeForm" aria-label="2027 QUOC 스폰서십 계약 체결 양식" autocomplete="on" novalidate>
-      <div>
-        <h3 class="fm-h">라이더</h3>
+    <form class="agree-wrap" id="agreeForm" aria-label="2027 QUOC Rider 정보 제출과 최종 조건 동의 양식" autocomplete="on" novalidate>
+      <div data-mode="info">
+        <h3 class="fm-h">라이더 정보</h3>
         <div class="fm-fields">
           <div class="f"><label for="a-name">성명<span class="req">*</span></label><input id="a-name" name="name" type="text" autocomplete="name" maxlength="40" required></div>
           <div class="f"><label for="a-birth">생년월일<span class="req">*</span></label><input id="a-birth" name="birth" type="text" inputmode="numeric" maxlength="10" placeholder="1990-01-01" required></div>
@@ -552,36 +567,10 @@ input[readonly]{color:var(--fg);border-bottom-style:dashed;cursor:default}
           <div class="f"><label for="a-team">기존 후원·팀 소속<span class="req">*</span></label><input id="a-team" name="team" type="text" maxlength="200" placeholder="없으면 '없음'" required><span class="hint">제6조 제2항</span></div>
         </div>
 
-        <h3 class="fm-h">지급 제품 <span class="by">후원사 기재</span></h3>
-        <div class="fm-fields c3">
-          <div class="f"><label for="a-model">모델<span class="req">*</span></label><input id="a-model" name="model" type="text" maxlength="60" list="model-list" required></div>
-          <div class="f"><label for="a-color">컬러<span class="req">*</span></label><input id="a-color" name="color" type="text" maxlength="40" required></div>
-          <div class="f"><label for="a-size">사이즈 (EU)<span class="req">*</span></label><input id="a-size" name="size" type="text" inputmode="decimal" maxlength="10" required></div>
-          <div class="f"><label for="a-qty">수량<span class="req">*</span></label><input id="a-qty" name="qty" type="text" inputmode="numeric" maxlength="5" value="1" required></div>
-          <div class="f"><label for="a-date">지급일<span class="req">*</span></label><input id="a-date" name="date" type="text" maxlength="20" placeholder="2027-01-15" required></div>
-        </div>
-        <datalist id="model-list"><option value="Motion"></option><option value="Escape Road"></option><option value="M3 Pro"></option><option value="M3 Air"></option><option value="Escape Off-Road"></option><option value="Gran Tourer II"></option></datalist>
-
-        <h3 class="fm-h">활동 조건 <span class="by">후원사 기재</span></h3>
-        <div class="fm-fields">
-          <div class="f full"><label for="a-goal">주요 활동 및 목표<span class="req">*</span></label><input id="a-goal" name="goal" type="text" maxlength="200" required></div>
-          <div class="f"><label for="a-post">연간 게시물 형식·채널<span class="req">*</span></label><input id="a-post" name="post" type="text" maxlength="120" placeholder="예: 인스타그램 피드 사진 5장 이상" required></div>
-          <div class="f"><label for="a-due">게시 기한<span class="req">*</span></label><input id="a-due" name="due" type="text" maxlength="40" placeholder="예: 2027-10-31" required></div>
-          <div class="f full"><label for="a-support">추가 지원·비용<span class="req">*</span></label><input id="a-support" name="support" type="text" maxlength="200" placeholder="항목, 한도, 정산 기한. 없으면 '없음'" required></div>
-        </div>
-        <p class="hint by-note" data-by-note hidden>담당자가 정한 조건이 채워져 있어 고칠 수 없습니다. 다른 부분이 있으면 체결 전에 담당자에게 알려 주세요.</p>
-
-        <h3 class="fm-h">동의</h3>
+        <h3 class="fm-h">확인</h3>
         <ul class="chk-list">
-          <li class="all"><label class="chk"><input type="checkbox" data-all>아래 모든 항목에 동의합니다</label></li>
-          <li><label class="chk"><input type="checkbox" name="agree" value="계약서 전문(제1조~제15조, 별지 3 QUOC Rider 가이드)을 읽고 동의"><span><span class="no">전문</span>계약서 제1조~제15조와 별지 3</span><small>2027 QUOC 스폰서십 계약서(2026년 12월 21일 온라인 판) 전문을 읽었으며 모든 조항에 동의합니다.</small></label></li>
-          <li><label class="chk"><input type="checkbox" name="agree" value="제3조 제2항 체결일로부터 7일 이내 프로필에 'QUOC Rider'와 @quoc_korea 표시"><span><span class="no">제3조</span>프로필 표시</span><small>체결일로부터 7일 이내에 프로필에 'QUOC Rider'와 @quoc_korea를 표시하고 계약 기간 동안 유지합니다.</small></label></li>
-          <li><label class="chk"><input type="checkbox" name="agree" value="제4조 제2항 추천·보증 콘텐츠 첫 부분에 후원 관계 표시"><span><span class="no">제4조</span>후원 표시</span><small>지급 제품을 소개하는 게시물 첫 부분에 "[광고]"처럼 후원 관계를 표시합니다.</small></label></li>
-          <li><label class="chk"><input type="checkbox" name="agree" value="제6조 계약 기간 중 다른 사이클링 슈즈 브랜드 후원 제한"><span><span class="no">제6조</span>중복 후원 제한</span><small>계약 기간에는 후원사 동의 없이 다른 사이클링 슈즈 브랜드와 후원·광고 계약을 맺지 않습니다.</small></label></li>
-          <li><label class="chk"><input type="checkbox" name="agree" value="제11조 해지와 지급품 반환·차액 청구 조건"><span><span class="no">제11조</span>계약 해지와 반환 청구</span><small>지급품 부당 판매나 중대한 위반으로 해지되면 지급품 반환 또는 소비자가 상당액을 청구받을 수 있습니다.</small></label></li>
-          <li><label class="chk"><input type="checkbox" name="agree" value="제15조 이 메시지를 청약으로, 후원사 승낙 메일 발송 시 계약 성립"><span><span class="no">제15조</span>전자적 체결</span><small>이 문구가 청약이 되고, 후원사가 승낙 메일을 보낸 때 계약이 성립하며, 적은 성명이 서명이 됩니다.</small></label></li>
-          <li><label class="chk"><input type="checkbox" name="agree" value="별지 1 개인정보 수집·이용 동의"><span><span class="no">별지 1</span>개인정보 수집·이용</span><small>성명, 생년월일, 연락처, 이메일, 제품 수령 주소, SNS 계정, 신발 사이즈를 계약 체결과 이행에 쓰고 계약 종료 후 1년까지 보관합니다. 배송을 위해 택배사에 위탁합니다.</small></label></li>
-          <li><label class="chk"><input type="checkbox" name="agree" value="만 19세 이상 본인 확인"><span><span class="no">본인</span>만 19세 이상 본인</span><small>만 19세 이상이며, 위 정보는 모두 본인의 것입니다. 만 19세 미만은 담당자에게 따로 연락해 주세요.</small></label></li>
+          <li><label class="chk"><input type="checkbox" name="info" value="[동의] 별지 1 개인정보 수집·이용"><span><span class="no">별지 1</span>개인정보 수집·이용 동의</span><small>성명, 생년월일, 연락처, 이메일, 제품 수령 주소, SNS 계정, 신발 사이즈를 계약 체결과 이행에 쓰고 계약 종료 후 1년까지 보관합니다. 계약을 맺지 않으면 지체 없이 파기합니다. 배송을 위해 택배사에 위탁합니다.</small></label></li>
+          <li><label class="chk"><input type="checkbox" name="info" value="[확인] 만 19세 이상 본인"><span><span class="no">본인</span>만 19세 이상 본인</span><small>만 19세 이상이며, 위 정보는 모두 본인의 것입니다. 만 19세 미만은 담당자에게 따로 연락해 주세요.</small></label></li>
         </ul>
 
         <h3 class="fm-h">전달 사항 (선택)</h3>
@@ -590,16 +579,33 @@ input[readonly]{color:var(--fg);border-bottom-style:dashed;cursor:default}
         </div>
       </div>
 
-      <aside class="fm-side" aria-label="카카오톡으로 보낼 계약 문구">
-        <p class="kicker">KakaoTalk</p>
-        <h3>카카오톡으로 보낼 계약 문구</h3>
-        <div class="fm-state" data-state aria-live="polite">항목을 채우면 문구가 만들어집니다. 자바스크립트가 꺼져 있으면 아래 틀을 복사해 직접 채워 보내 주세요.</div>
-        <textarea data-out readonly aria-label="계약 문구">[2027 QUOC 스폰서십 계약 청약]
-계약서: 2027 QUOC 스폰서십 계약서 (2026년 12월 21일 온라인 판)
-https://quoc.rubiworkshop.com/document/
+      <div data-mode="final" hidden>
+        <h3 class="fm-h">제14조 최종 조건 <span class="by" data-id></span></h3>
+        <div class="final"><dl data-cond></dl><p class="hint by-note">제출하신 라이더 정보와 위 조건이 계약서 제14조가 됩니다. 다른 부분이 있거나 제출한 정보가 바뀌었으면 동의하기 전에 담당자에게 알려 주세요. 새 링크를 보내 드립니다.</p></div>
 
-제14조 개별 후원 조건
-라이더
+        <h3 class="fm-h">동의</h3>
+        <ul class="chk-list">
+          <li class="all"><label class="chk"><input type="checkbox" data-all>아래 모든 항목에 동의합니다</label></li>
+          <li><label class="chk"><input type="checkbox" name="final"><span><span class="no">전문</span>계약서 전문과 최종 조건</span><small>2027 QUOC 스폰서십 계약서(2026년 12월 22일 온라인 판) 제1조~제15조, 별지 1과 별지 3, 위 제14조 최종 조건을 모두 읽었으며 동의합니다.</small></label></li>
+          <li><label class="chk"><input type="checkbox" name="final"><span><span class="no">제3조</span>프로필 표시</span><small>체결일로부터 7일 이내에 프로필에 'QUOC Rider'와 @quoc_korea를 표시하고 계약 기간 동안 유지합니다.</small></label></li>
+          <li><label class="chk"><input type="checkbox" name="final"><span><span class="no">제3조</span>라이드 행사 참여</span><small>라이드 행사에 연간 2회 이상 참여합니다. 참여할 행사와 일정은 사전에 협의해 정합니다.</small></label></li>
+          <li><label class="chk"><input type="checkbox" name="final"><span><span class="no">제4조</span>후원 표시</span><small>제품을 추천하거나 계약에 따라 사용 후기를 올리는 등 표시가 필요한 콘텐츠에 후원 관계를 명확히 밝힙니다. 일반 게시물에는 일괄 적용하지 않습니다.</small></label></li>
+          <li><label class="chk"><input type="checkbox" name="final"><span><span class="no">제6조</span>중복 후원 제한</span><small>계약 기간에는 후원사 동의 없이 다른 사이클링 슈즈 브랜드와 후원·광고 계약을 맺지 않습니다.</small></label></li>
+          <li><label class="chk"><input type="checkbox" name="final"><span><span class="no">제11조</span>계약 해지와 반환 청구</span><small>지급품 부당 판매나 중대한 위반으로 해지되면 지급품 반환 또는 소비자가 상당액을 청구받을 수 있습니다.</small></label></li>
+          <li><label class="chk"><input type="checkbox" name="final"><span><span class="no">제15조</span>전자적 체결</span><small>이 동의 문구가 청약이 되고, 후원사가 같은 내용의 승낙 메일과 계약서 PDF를 보낸 때 계약이 성립하며, 적은 성명이 서명이 됩니다.</small></label></li>
+        </ul>
+
+        <h3 class="fm-h">서명</h3>
+        <div class="fm-fields">
+          <div class="f"><label for="a-sign">라이더 성명<span class="req">*</span></label><input id="a-sign" name="sign" type="text" autocomplete="name" maxlength="40"><span class="hint">정보 제출 때 적은 성명과 같게 적어 주세요</span></div>
+        </div>
+      </div>
+
+      <aside class="fm-side" aria-label="카카오톡으로 보낼 문구">
+        <p class="kicker">KakaoTalk</p>
+        <h3 data-side>카카오톡으로 보낼 정보 제출 문구</h3>
+        <div class="fm-state" data-state aria-live="polite">항목을 채우면 문구가 만들어집니다. 자바스크립트가 꺼져 있으면 아래 틀을 복사해 직접 채워 보내 주세요.</div>
+        <textarea data-out readonly aria-label="보낼 문구">[2027 QUOC Rider 정보 제출]
 성명:
 생년월일:
 연락처:
@@ -607,33 +613,18 @@ https://quoc.rubiworkshop.com/document/
 제품 수령 주소:
 프로필 표시 계정:
 기존 후원·팀 소속:
-지급 제품
-모델 / 컬러 / 사이즈 / 수량 / 지급일:
-활동 조건
-주요 활동 및 목표:
-연간 게시물 형식·채널:
-게시 기한:
-추가 지원·비용:
 
-동의
-[동의] 계약서 전문(제1조~제15조, 별지 3)
-[동의] 제3조 제2항 프로필 표시
-[동의] 제4조 제2항 후원 표시
-[동의] 제6조 중복 후원 제한
-[동의] 제11조 해지와 반환 청구
-[동의] 제15조 전자적 체결
 [동의] 별지 1 개인정보 수집·이용
-[동의] 만 19세 이상 본인
+[확인] 만 19세 이상 본인
 
-저는 위 계약서 전문과 제14조 조건에 동의하며, 이 메시지로 루비컴퍼니에 2027 QUOC 스폰서십 계약을 청약합니다. 루비컴퍼니가 위 이메일로 승낙 메일과 계약서 PDF를 보낸 때에 계약이 성립하는 데 동의합니다.
-청약일:
-라이더 성명(서명):</textarea>
+이 문구는 개별 조건을 정하기 위한 정보 제출이며, 계약의 청약이 아닙니다.
+제출일:</textarea>
         <div class="btns">
           <button type="button" class="btn ghost" data-copy>문구 복사</button>
           <a class="btn solid" href="https://pf.kakao.com/_qxgqDxd/chat" target="_blank" rel="noopener" data-dm>복사하고 카카오톡 열기</a>
         </div>
         <p class="fm-copied" data-copied aria-live="polite"></p>
-        <p class="fm-alt">카카오톡을 쓰기 어려우면 위 이메일 주소에서 <a href="mailto:help@rubi.kr" data-mail>이메일로 보내기</a></p>
+        <p class="fm-alt">카카오톡을 쓰기 어려우면 본인 이메일에서 <a href="mailto:help@rubi.kr" data-mail>이메일로 보내기</a></p>
         <p class="fm-note">이 페이지는 입력하신 내용을 저장하거나 전송하지 않습니다. 문구는 카카오톡이나 이메일로 보내실 때만 루비컴퍼니에 전달됩니다. 반드시 본인 계정과 본인 이메일에서 보내 주세요.</p>
       </aside>
     </form>
@@ -648,7 +639,7 @@ https://quoc.rubiworkshop.com/document/
       <div><h4>QUOC Rider</h4><ul>
         <li><a href="../ambassador/">2027 QUOC Rider</a></li>
         <li><a href="#terms">Contract</a></li>
-        <li><a href="#agree">Agree</a></li>
+        <li><a href="#agree" data-nav>Rider Info</a></li>
       </ul></div>
       <div><h4>QUOC Korea</h4><ul>
         <li><a href="../">Home</a></li>
@@ -674,6 +665,7 @@ https://quoc.rubiworkshop.com/document/
   </div>
 </footer>
 
+<script src="contract.js?v=20261222"></script>
 <script>
 (() => {
   /* 헤더, 드로어 */
@@ -707,122 +699,93 @@ https://quoc.rubiworkshop.com/document/
     track('contract_print'); window.print();
   }));
 
-  /* 계약 문구: 입력 내용으로 루비워크샵 카카오톡 채널에 보낼 청약 문구를 만들고 복사합니다. 저장이나 전송은 하지 않습니다.
-     담당자가 보낸 링크의 주소 값(?model=&color=&size=&qty=&date=&goal=&post=&due=&support=)은 제14조 후원사 기재 칸에 채우고 잠급니다. */
+  /* 03: 평소에는 라이더 정보 제출, 루비가 보낸 최종 조건 링크(#c=...)로 열면 최종 조건 확인과 동의로 바뀝니다.
+     문구를 만들고 복사만 하며, 저장이나 전송은 하지 않습니다. 문구 틀은 contract.js */
+  const Q = window.QRC, $ = q => document.querySelector(q);
   const form = document.getElementById('agreeForm');
   const out = form.querySelector('[data-out]'), state = form.querySelector('[data-state]');
   const copied = form.querySelector('[data-copied]'), copyBtn = form.querySelector('[data-copy]');
   const dm = form.querySelector('[data-dm]'), mail = form.querySelector('[data-mail]');
-  const all = form.querySelector('[data-all]'), items = [...form.querySelectorAll('input[name="agree"]')];
-  const DOW = ['일', '월', '화', '수', '목', '금', '토'];
-  const pad = n => String(n).padStart(2, '0');
-  const now = new Date();
-  const today = () => `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}(${DOW[now.getDay()]})`;
-  const val = n => String(form.elements[n].value || '').trim();
-  const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  let ready = false;
+  const all = form.querySelector('[data-all]');
+  const infoChecks = [...form.querySelectorAll('input[name="info"]')], finalChecks = [...form.querySelectorAll('input[name="final"]')];
+  const val = n => Q.one(form.elements[n].value);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const hasLink = /^#c=/.test(location.hash), cond = hasLink ? Q.fromLink(location.hash) : null;
+  let linkError = '';
+  if (hasLink && !cond) linkError = '최종 조건 링크가 온전하지 않습니다. 받은 메시지의 링크를 다시 눌러 보시고, 그래도 안 되면 담당자에게 알려 주세요.';
+  else if (cond && cond.v !== Q.EDITION) linkError = '이 링크를 보낸 뒤 계약서가 바뀌었습니다. 담당자에게 새 링크를 요청해 주세요.';
+  addEventListener('hashchange', () => { if (/^#c=/.test(location.hash)) location.reload(); });
 
-  const SPONSOR = ['model', 'color', 'size', 'qty', 'date', 'goal', 'post', 'due', 'support'];
-  const qs = new URLSearchParams(location.search);
-  let locked = 0;
-  SPONSOR.forEach(k => { const v = qs.get(k); if (v) { const el = form.elements[k]; el.value = v.slice(0, el.maxLength > 0 ? el.maxLength : 200); el.readOnly = true; locked++; } });
-  if (locked) form.querySelector('[data-by-note]').hidden = false;
+  if (hasLink) {
+    const text = (q, t) => document.querySelectorAll(q).forEach(e => { e.innerHTML = t; });
+    form.querySelector('[data-mode="info"]').hidden = true;
+    form.querySelector('[data-mode="final"]').hidden = !!linkError;
+    text('[data-nav]', 'Final Terms'); text('[data-cta]', '최종 동의'); text('[data-cta-long]', '최종 조건 확인하기');
+    text('[data-k]', '03 · Final Terms'); text('[data-h]', '최종 조건 확인과 동의');
+    text('[data-l]', '담당자가 정리한 최종 조건입니다. 계약서 전문과 함께 확인하고 동의하면 보내실 동의 문구가 만들어집니다. 이 문구를 보내면 계약의 청약이 됩니다.');
+    text('[data-desc]', '담당자가 보내 드린 최종 조건이 아래 03 Final Terms와 계약서 제14조에 채워져 있습니다. 확인하고 동의 문구를 보내 주시면, 루비컴퍼니가 같은 내용으로 승낙 메일과 계약서 PDF를 보내 드립니다. 그때 계약이 성립합니다(제15조).');
+    text('[data-strip]', '계약서를 끝까지 읽으셨다면,<br>최종 조건을 확인해 주세요.');
+    text('[data-side]', '카카오톡으로 보낼 최종 동의 문구');
+    if (!linkError) {
+      const terms = cond.terms.length ? '<ul>' + cond.terms.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '없음';
+      form.querySelector('[data-id]').textContent = '확인 번호 ' + cond.id;
+      form.querySelector('[data-cond]').innerHTML = Q.condRows(cond).map(([l, v]) => `<dt>${l}</dt><dd>${esc(v)}</dd>`).join('') + `<dt>개별 합의 조건</dt><dd>${terms}</dd>`;
+      $('[data-slot="product"]').textContent = Q.condRows(cond).map(r => r[1]).join(' / ');
+      $('[data-slot="terms"]').innerHTML = terms;
+      $('[data-slot="rider"]').textContent = cond.i + '에 제출한 라이더 정보';
+    }
+    /* 페이지 안을 이동해도 주소의 최종 조건이 지워지지 않게 합니다 */
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $(a.getAttribute('href')).scrollIntoView(); }));
+  }
 
-  /* 생년월일 → 만 나이 */
-  const birthDate = () => {
-    const d = val('birth').replace(/[^0-9]/g, '');
-    if (d.length !== 8) return null;
-    const y = +d.slice(0, 4), m = +d.slice(4, 6), day = +d.slice(6, 8);
-    const b = new Date(y, m - 1, day);
-    if (b.getFullYear() !== y || b.getMonth() !== m - 1 || b.getDate() !== day || y < 1920) return null;
-    return b;
+  all.addEventListener('change', () => finalChecks.forEach(i => { i.checked = all.checked; }));
+  finalChecks.forEach(i => i.addEventListener('change', () => { all.checked = finalChecks.every(x => x.checked); }));
+
+  const buildInfo = now => {
+    const missing = [], block = [], r = {};
+    Q.RIDER.forEach(([k, l]) => { r[k] = val(k); if (!r[k] && k !== 'memo') missing.push(k === 'team' ? l + " (없으면 '없음')" : l); });
+    if (r.mail && !form.elements.mail.checkValidity()) missing.push('이메일 형식');
+    const b = Q.birthDate(r.birth);
+    if (r.birth && !b) missing.push('생년월일 형식 (예: 1990-01-01)');
+    if (b) r.birth = Q.ymd(b);
+    if (b && Q.age(b, now) < 19) block.push('만 19세 미만은 온라인으로 체결할 수 없습니다. 법정대리인 동의서(별지 2)가 필요하니 담당자에게 연락해 주세요.');
+    if (r.ig && !/^(@|https?:)/.test(r.ig)) r.ig = '@' + r.ig;
+    infoChecks.forEach(i => { if (!i.checked) missing.push(i.value.replace(/^\[.*?\] /, '')); });
+    return { missing, block, text: Q.infoText(r, infoChecks.map(i => i.checked ? i.value : i.value.replace(/^\[.*?\]/, '[ ]')), now), subject: '[2027 QUOC Rider 정보 제출] ' + r.name };
   };
-  const age = b => { let a = now.getFullYear() - b.getFullYear(); if (now.getMonth() < b.getMonth() || (now.getMonth() === b.getMonth() && now.getDate() < b.getDate())) a--; return a; };
-
-  all.addEventListener('change', () => items.forEach(i => { i.checked = all.checked; }));
-  items.forEach(i => i.addEventListener('change', () => { all.checked = items.every(x => x.checked); }));
-
-  const build = () => {
-    const missing = [], block = [];
-    [['name', '성명'], ['birth', '생년월일'], ['tel', '연락처'], ['mail', '이메일'], ['addr', '제품 수령 주소'], ['ig', '프로필 표시 계정'], ['team', "기존 후원·팀 소속 (없으면 '없음')"],
-     ['model', '지급 제품 모델'], ['color', '컬러'], ['size', '사이즈'], ['qty', '수량'], ['date', '지급일'],
-     ['goal', '주요 활동 및 목표'], ['post', '연간 게시물 형식·채널'], ['due', '게시 기한'], ['support', "추가 지원·비용 (없으면 '없음')"]
-    ].forEach(([k, label]) => { if (!val(k)) missing.push(label); });
-    if (val('mail') && !form.elements.mail.checkValidity()) missing.push('이메일 형식');
-    const b = birthDate();
-    if (val('birth') && !b) missing.push('생년월일 형식 (예: 1990-01-01)');
-    if (b && age(b) < 19) block.push('만 19세 미만은 온라인으로 체결할 수 없습니다. 법정대리인 동의서(별지 2)가 필요하니 담당자에게 연락해 주세요.');
-    const left = items.filter(i => !i.checked).length;
+  const buildFinal = now => {
+    if (linkError) return { missing: [], block: [linkError], text: '', subject: '' };
+    const missing = [], left = finalChecks.filter(i => !i.checked).length;
     if (left) missing.push(`동의 항목 ${left}개`);
-    let ig = val('ig'); if (ig && !/^(@|https?:)/.test(ig)) ig = '@' + ig;
-    const birth = b ? `${b.getFullYear()}-${pad(b.getMonth() + 1)}-${pad(b.getDate())}` : val('birth');
-    const lines = [
-      '[2027 QUOC 스폰서십 계약 청약]',
-      '계약서: 2027 QUOC 스폰서십 계약서 (2026년 12월 21일 온라인 판)',
-      'https://quoc.rubiworkshop.com/document/',
-      '',
-      '제14조 개별 후원 조건',
-      '라이더',
-      '성명: ' + val('name'),
-      '생년월일: ' + birth,
-      '연락처: ' + val('tel'),
-      '이메일: ' + val('mail'),
-      '제품 수령 주소: ' + val('addr'),
-      '프로필 표시 계정: ' + ig,
-      '기존 후원·팀 소속: ' + val('team'),
-      '지급 제품',
-      '모델 / 컬러 / 사이즈 / 수량 / 지급일: ' + [val('model'), val('color'), val('size') && 'EU ' + val('size'), val('qty') && val('qty') + '족', val('date')].map(x => x || '-').join(' / '),
-      '활동 조건',
-      '주요 활동 및 목표: ' + val('goal'),
-      '연간 게시물 형식·채널: ' + val('post'),
-      '게시 기한: ' + val('due'),
-      '추가 지원·비용: ' + val('support'),
-      '',
-      '동의'
-    ];
-    items.forEach(i => lines.push((i.checked ? '[동의] ' : '[ ] ') + i.value));
-    lines.push('');
-    if (val('memo')) { lines.push('전달 사항: ' + val('memo')); lines.push(''); }
-    lines.push('저는 위 계약서 전문과 제14조 조건에 동의하며, 이 메시지로 루비컴퍼니에 2027 QUOC 스폰서십 계약을 청약합니다. 루비컴퍼니가 위 이메일로 승낙 메일과 계약서 PDF를 보낸 때에 계약이 성립하는 데 동의합니다.');
-    lines.push('청약일: ' + today());
-    lines.push('라이더 성명(서명): ' + val('name'));
-    return { text: lines.join('\n'), missing, block };
+    if (!val('sign')) missing.push('라이더 성명');
+    return { missing, block: [], text: Q.finalText(cond, val('sign'), finalChecks.map(i => i.checked), now), subject: `[2027 QUOC 스폰서십 계약 최종 동의] ${cond.id} ${val('sign')}` };
   };
 
+  let ready = false;
   const update = () => {
-    const r = build();
+    const r = (hasLink ? buildFinal : buildInfo)(new Date());
     out.value = r.text;
     ready = !r.missing.length && !r.block.length;
     if (r.block.length) { state.className = 'fm-state bad'; state.innerHTML = r.block.map(esc).join('<br>'); }
-    else if (ready) { state.className = 'fm-state ok'; state.textContent = '보내실 수 있습니다. 본인 카카오톡 계정에서 문구를 루비워크샵 카카오톡 채널로 보내 주세요.'; }
+    else if (ready) { state.className = 'fm-state ok'; state.textContent = hasLink ? '보내실 수 있습니다. 본인 카카오톡 계정에서 루비워크샵 카카오톡 채널로 보내면 계약의 청약이 됩니다.' : '보내실 수 있습니다. 루비워크샵 카카오톡 채널로 보내 주시면 담당자가 최종 조건을 정리해 보내 드립니다.'; }
     else { state.className = 'fm-state'; state.innerHTML = '아직 채우지 않은 항목이 있습니다.<ul>' + r.missing.map(m => '<li>' + esc(m) + '</li>').join('') + '</ul>'; }
     copyBtn.disabled = !ready;
     dm.setAttribute('aria-disabled', String(!ready));
-    mail.href = 'mailto:help@rubi.kr?subject=' + encodeURIComponent('[2027 QUOC 스폰서십 계약 청약] ' + val('name')) + '&body=' + encodeURIComponent(r.text);
+    mail.href = 'mailto:help@rubi.kr?subject=' + encodeURIComponent(r.subject) + '&body=' + encodeURIComponent(r.text);
     copied.textContent = '';
   };
-
-  const copy = () => {
-    const done = ok => { copied.textContent = ok ? '문구를 복사했습니다. 루비워크샵 카카오톡 채널 대화창에 붙여 넣어 보내 주세요.' : '복사가 되지 않으면 문구를 길게 눌러 직접 복사해 주세요.'; };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(out.value).then(() => done(true), () => done(false));
-    else { out.removeAttribute('readonly'); out.select(); try { done(document.execCommand('copy')); } catch (e) { done(false); } out.setAttribute('readonly', ''); }
-  };
+  const copy = () => Q.copy(out).then(ok => { copied.textContent = ok ? '문구를 복사했습니다. 루비워크샵 카카오톡 채널 대화창에 붙여 넣어 보내 주세요.' : '복사가 되지 않으면 문구를 길게 눌러 직접 복사해 주세요.'; });
+  const step = hasLink ? 'final' : 'info';
+  const guard = e => { update(); if (ready) return true; e.preventDefault(); state.scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; };
 
   form.addEventListener('input', update);
   form.addEventListener('change', update);
   form.addEventListener('submit', e => e.preventDefault());
-  copyBtn.addEventListener('click', () => { update(); if (!ready) return; copy(); track('contract_copy'); });
-  dm.addEventListener('click', e => {
-    update();
-    if (!ready) { e.preventDefault(); state.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-    copy(); track('contract_kakao_click');
-  });
-  mail.addEventListener('click', e => {
-    update();
-    if (!ready) { e.preventDefault(); state.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-    track('contract_mail_click');
-  });
+  copyBtn.addEventListener('click', e => { if (guard(e)) { copy(); track('contract_copy', { step }); } });
+  dm.addEventListener('click', e => { if (guard(e)) { copy(); track('contract_kakao_click', { step }); } });
+  mail.addEventListener('click', e => { if (guard(e)) track('contract_mail_click', { step }); });
   update();
+  if (hasLink) addEventListener('load', () => document.getElementById('agree').scrollIntoView({ behavior: 'instant' }));
 })();
 </script>
 </body>
